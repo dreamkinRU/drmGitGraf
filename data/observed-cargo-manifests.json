@@ -1,0 +1,65 @@
+{
+  "kind": "authenticated-repository-manifest-snapshot-not-cargo-metadata",
+  "repo": "dreamkinRU/drmLLMstudio",
+  "source_sha": "242bb0c319d53dee7f1dd4ca12cdecb2a9a902a0",
+  "workspace_roots": [
+    "",
+    "apps/desktop/src-tauri",
+    "tools/llama-native",
+    "tools/sandbox-compat"
+  ],
+  "notes": [
+    "All 12 Cargo.toml files were fetched via GitHub fetch_file at the same commit, with per-file blob SHA.",
+    "tools/sandbox-compat/upstream/Cargo.toml is absent from the source commit; upstream is fetched at CI time. Graph must remain incomplete."
+  ],
+  "manifests": {
+    "Cargo.toml": {
+      "blob_sha": "e18602494e6971c95470b1622a884cc91eb462c6",
+      "content": "[workspace]\nmembers = [\n    \"crates/drm-runtime\",\n    \"crates/drm-contracts\",\n    \"crates/drm-storage\",\n    \"crates/drm-policy\",\n    \"crates/drm-resources\",\n    \"crates/drm-platform\",\n    \"crates/drm-composition\",\n    \"crates/drm-llm\",\n]\nexclude = [\"tools/llama-native\", \"apps/desktop/src-tauri\", \"tools/sandbox-compat\", \"tools/sandbox-compat/upstream\"]\nresolver = \"2\"\n"
+    },
+    "crates/drm-runtime/Cargo.toml": {
+      "blob_sha": "a5589b297bc39541e1d36606ea875666268765dd",
+      "content": "[package]\nname = \"drm-runtime\"\nversion = \"0.0.0\"\nedition = \"2021\"\nrust-version = \"1.85\"\npublish = false\nlicense = \"Apache-2.0\"\n\n[lib]\npath = \"src/lib.rs\"\n\n[[bin]]\nname = \"drm-core-smoke\"\npath = \"src/main.rs\"\n\n[dependencies]\n"
+    },
+    "crates/drm-contracts/Cargo.toml": {
+      "blob_sha": "f2a16a56b3d598308e6690ec265bc3086e13e4b1",
+      "content": "[package]\nname = \"drm-contracts\"\nversion = \"0.0.0\"\nedition = \"2021\"\nrust-version = \"1.85\"\npublish = false\nlicense = \"Apache-2.0\"\n\n[dependencies]\nserde = { version = \"=1.0.219\", features = [\"derive\"] }\nts-rs = \"=10.1.0\"\n\n[dev-dependencies]\nserde_json = \"=1.0.140\"\n"
+    },
+    "crates/drm-storage/Cargo.toml": {
+      "blob_sha": "a75ea2f79faa517d563d43e4d951eca73afb5d83",
+      "content": "[package]\nname = \"drm-storage\"\nversion = \"0.0.0\"\nedition = \"2021\"\nrust-version = \"1.85\"\npublish = false\nlicense = \"Apache-2.0\"\n\n[dependencies]\nrusqlite = { version = \"=0.37.0\", features = [\"bundled\"] }\ndrm-contracts = { path = \"../drm-contracts\" }\n"
+    },
+    "crates/drm-policy/Cargo.toml": {
+      "blob_sha": "b8691225116b1d11dabc84aa59bb5a5cd07d02ea",
+      "content": "[package]\nname = \"drm-policy\"\nversion = \"0.0.0\"\nedition = \"2021\"\nrust-version = \"1.85\"\npublish = false\nlicense = \"Apache-2.0\"\n\n[dependencies]\ndrm-contracts = { path = \"../drm-contracts\" }\n"
+    },
+    "crates/drm-resources/Cargo.toml": {
+      "blob_sha": "d7660738233c0fb8dba25aabe3ea416ff35c5d8d",
+      "content": "[package]\nname = \"drm-resources\"\nversion = \"0.0.0\"\nedition = \"2021\"\nrust-version = \"1.85\"\npublish = false\nlicense = \"Apache-2.0\"\n\n[dependencies]\n"
+    },
+    "crates/drm-platform/Cargo.toml": {
+      "blob_sha": "2a8d00dc004c635cbc0bb66ff355cfe56b99b74c",
+      "content": "[package]\nname = \"drm-platform\"\nversion = \"0.0.0\"\nedition = \"2021\"\nrust-version = \"1.85\"\npublish = false\nlicense = \"Apache-2.0\"\n\n[dependencies]\nsha2 = \"=0.10.9\"\nsysinfo = { version = \"=0.33.1\", default-features = false, features = [\"system\", \"disk\"] }\n\n[target.'cfg(windows)'.dependencies]\nwindows = { version = \"=0.58.0\", features = [\"Win32_Foundation\", \"Win32_Graphics_Dxgi\", \"Win32_Graphics_Dxgi_Common\"] }\n"
+    },
+    "crates/drm-composition/Cargo.toml": {
+      "blob_sha": "9b5d97fc2bb518d196cd3a4d665ecb359e5fa81c",
+      "content": "[package]\nname = \"drm-composition\"\nversion = \"0.0.0\"\nedition = \"2021\"\nrust-version = \"1.85\"\npublish = false\nlicense = \"Apache-2.0\"\n\n[dependencies]\ndrm-llm = { path = \"../drm-llm\" }\ndrm-contracts = { path = \"../drm-contracts\" }\ndrm-runtime = { path = \"../drm-runtime\" }\ndrm-storage = { path = \"../drm-storage\" }\ndrm-policy = { path = \"../drm-policy\" }\ndrm-resources = { path = \"../drm-resources\" }\ndrm-platform = { path = \"../drm-platform\" }\n\n[dev-dependencies]\nrusqlite = { version = \"=0.37.0\", features = [\"bundled\"] }\n"
+    },
+    "crates/drm-llm/Cargo.toml": {
+      "blob_sha": "afd97dbbf94f9303536a7435b490e5dad93dfd66",
+      "content": "[package]\nname = \"drm-llm\"\nversion = \"0.0.0\"\nedition = \"2021\"\nrust-version = \"1.85\"\npublish = false\nlicense = \"Apache-2.0\"\n\n[dependencies]\nserde = { version = \"=1.0.219\", features = [\"derive\"] }\nserde_json = \"=1.0.140\"\nsha2 = \"=0.10.9\"\n"
+    },
+    "apps/desktop/src-tauri/Cargo.toml": {
+      "blob_sha": "e78cfc6db295d019b7277b63d53494db677a97ae",
+      "content": "[workspace]\nresolver = \"2\"\n\n[package]\nname = \"drm-desktop\"\nversion = \"0.0.0\"\nedition = \"2021\"\npublish = false\nlicense = \"Apache-2.0\"\n\n[[bin]]\nname = \"drmLLMstudio\"\npath = \"src/main.rs\"\n\n[build-dependencies]\ntauri-build = \"=2.4.1\"\ntauri-codegen = \"=2.4.0\"\ntauri-utils = \"=2.7.0\"\n\n[dependencies]\ntauri = { version = \"=2.8.5\", features = [\"custom-protocol\"] }\n# Match the upstream tauri-v2.8.5 source family; avoid semver-incompatible runtime drift.\ntauri-runtime = \"=2.8.0\"\ntauri-runtime-wry = { version = \"=2.8.1\", default-features = false }\ntauri-macros = \"=2.4.0\"\nwry = { version = \"=0.53.2\", default-features = false }\nserde = { version = \"=1.0.219\", features = [\"derive\"] }\ndrm-composition = { path = \"../../../crates/drm-composition\" }\ndrm-contracts = { path = \"../../../crates/drm-contracts\" }\ndrm-policy = { path = \"../../../crates/drm-policy\" }\ndrm-resources = { path = \"../../../crates/drm-resources\" }\n"
+    },
+    "tools/llama-native/Cargo.toml": {
+      "blob_sha": "05995862d9979b57513da4fdd9c22ddf85aa0348",
+      "content": "[workspace]\nresolver = \"2\"\n\n[package]\nname = \"drm-llama-native\"\nversion = \"0.0.0\"\nedition = \"2021\"\npublish = false\nlicense = \"Apache-2.0\"\n\n[features]\ndefault = []\nreference-fixture = []\nvulkan = [\"llama-cpp-2/vulkan\", \"llama-cpp-sys-2/vulkan\"]\n\n[dependencies]\ndrm-llm = { path = \"../../crates/drm-llm\" }\nllama-cpp-2 = { version = \"=0.1.161\", default-features = false }\nllama-cpp-sys-2 = { version = \"=0.1.161\", default-features = false }\n\n[[bin]]\nname = \"drm-llama-reference\"\npath = \"src/bin/drm-llama-reference.rs\"\nrequired-features = [\"reference-fixture\"]\n"
+    },
+    "tools/sandbox-compat/Cargo.toml": {
+      "blob_sha": "ea4a2e314d78240781fe23f5efa3cf8a685bd6ab",
+      "content": "[workspace]\nresolver = \"2\"\n\n[package]\nname = \"drm-sandbox-compat\"\nversion = \"0.0.0\"\nedition = \"2021\"\nrust-version = \"1.90\"\npublish = false\nlicense = \"Apache-2.0\"\n\n[features]\ndefault = []\nnative-fixture = [\"sandboxrs-windows/drm-native-fixture\"]\n\n[[bin]]\nname = \"drm-sandbox-fixture\"\npath = \"src/bin/drm-sandbox-fixture.rs\"\nrequired-features = [\"native-fixture\"]\n\n[target.'cfg(windows)'.dependencies]\nsandboxrs-windows = { path = \"upstream\" }\n"
+    }
+  }
+}

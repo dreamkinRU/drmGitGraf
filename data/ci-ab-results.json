@@ -1,0 +1,74 @@
+{
+  "kind": "REAL_GITHUB_ACTIONS_OBSERVED",
+  "source_repo": "dreamkinRU/drmGitGraf",
+  "base_commit": "3f756ec069c99d5bb621bdd4f2d439002b585307",
+  "identical_final_tree": "aea7074c5ab265e9d005145693c9e533239f8b18",
+  "workflow": ".github/workflows/model-checks.yml",
+  "workflow_kind": "Python unittest, not Rust/Windows native",
+  "sequential_branch": "experiment/ci-sequential-20261211",
+  "rollup_branch": "experiment/ci-rollup-20261211",
+  "sequential": [
+    {
+      "head": "2aa877cfb842282bb5225912fae4c99983cb8dd7",
+      "run_id": 48832861032,
+      "created_at": "2026-12-11T17:08:21Z",
+      "updated_at": "2026-12-11T17:08:35Z",
+      "elapsed_seconds": 14,
+      "tests": 56,
+      "conclusion": "success"
+    },
+    {
+      "head": "39e598d0f17ae1d7886dcb2b88373ed5b7676069",
+      "run_id": 48832875847,
+      "created_at": "2026-12-11T17:08:26Z",
+      "updated_at": "2026-12-11T17:08:44Z",
+      "elapsed_seconds": 18,
+      "tests": 57,
+      "conclusion": "success"
+    },
+    {
+      "head": "ebb864310d04ed59045b054f7c11c06f3f3b543e",
+      "run_id": 48832892816,
+      "created_at": "2026-12-11T17:08:32Z",
+      "updated_at": "2026-12-11T17:08:50Z",
+      "elapsed_seconds": 18,
+      "tests": 58,
+      "conclusion": "success"
+    },
+    {
+      "head": "a6fa2bf592f8601242cbeb2b7a4830c0ae5106b0",
+      "run_id": 48832906821,
+      "created_at": "2026-12-11T17:08:36Z",
+      "updated_at": "2026-12-11T17:08:53Z",
+      "elapsed_seconds": 17,
+      "tests": 59,
+      "conclusion": "success"
+    }
+  ],
+  "rollup": [
+    {
+      "head": "e34b9aa684983770bece438ca36bc5cd10158f37",
+      "run_id": 48832923094,
+      "created_at": "2026-12-11T17:08:41Z",
+      "updated_at": "2026-12-11T17:08:58Z",
+      "elapsed_seconds": 17,
+      "tests": 59,
+      "conclusion": "success"
+    }
+  ],
+  "total_workflow_elapsed_seconds": {
+    "sequential": 67,
+    "rollup": 17,
+    "saved": 50
+  },
+  "observed_wall_windows_seconds": {
+    "sequential_first_started_to_last_updated": 32,
+    "rollup": 17
+  },
+  "notes": [
+    "All five workflow runs and job steps reported success; test counts were checked from decoded logs.",
+    "Sequence CI overlapped: sum of per-run durations is not sequential wall-clock wait time.",
+    "This observes real GitHub Python CI only, not Rust or Windows build performance.",
+    "No failed CI runs in this test, so repair/retry overhead was not observed."
+  ]
+}

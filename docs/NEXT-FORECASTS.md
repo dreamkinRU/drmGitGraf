@@ -1,21 +1,19 @@
-# Detailed next-steps forecast — not a record of execution
+# Step 0 and four deep, visible forecasts after +4 Cargo/CI experiment
 
-**Step 0 (always visible):** Work only in `dreamkinRU/drmGitGraf` on an isolated test branch based on verified `0bcc6a1dee49ec26fbb3bfa88e6371e36c32e481`. Read source and real GitHub logs first; distinguish actual and synthetic results; fail closed on unknown dependencies. Check tests, branch/HEAD, required CI, permissions before publish. Use atomic `expected_sha` and `force=false`, never mutate drmLLMstudio, its main, PR #154 or PR #155. After two verified stages write separate failure-and-repair evidence report. Selecting forecast depth must not start execution.
+Step 0: Work only on `dreamkinRU/drmGitGraf` branch `test/target-state-plus4-20261211`. Before a write re-fetch HEAD, inspect exact source and tests, preserve compatibility and security controls. Do not modify drmGitGraf main or any drmLLMstudio branch/PR. Publish only atomic CAS (`expected_sha`, `force=false`); write detailed error/verification reports after every two completed stages. +1–+4 select a detailed preview, never launch work. A separate confirmation starts execution via the host. Never portray forecasts as observed GitHub outcomes.
 
-## +1 — inspect published +4 test branch and execute regression checks
+## +1 — Pinned upstream Sandbox manifest
 
-Files: changed `dependency_graph.py`, `affected.py`, `preflight.py`, `flow.py`, `tests/test_*`, `benchmarks/observed-example.json`. Confirm branch SHA, compare patch to parent, confirm model-check workflow. Repeat all Python unit tests, inspect failures and exact logs. Cases: success means next stage is manifest ingestion; CI fails => exact log and minimal fix; stale HEAD => reconcile; no workflow => diagnose trigger without claiming success. No native CI should be skipped on future actual Rust patches.
+Read `.github/workflows/llama-native.yml`, `tools/sandbox-compat/Cargo.toml` and the pinned external upstream repository/commit used by CI. Obtain its actual manifest if accessible; compare source SHA and target-specific Windows dependency declarations to the existing GitHub manifest snapshot, without copying untrusted code or invoking a worker. If available, add it as a verified graph node and remove only the corresponding blocker. If inaccessible or a version conflict occurs, keep full test coverage. Expected result: fewer unknown Cargo path edges, *not* full resolver certainty or permission to publish native code.
 
-## +2 — derive real Cargo graph and run preflight on an actual target checkout
+## +2 — Accurate target/feature resolver boundary
 
-Files: `drmgitgraf/affected.py`, potential `manifest_reader.py`, Cargo manifests of root, Native, Sandbox and Tauri. Read all real manifests or `cargo metadata`, resolve optional/target-specific dependencies, detect unknown graph members. Test full reverse dependency closure and deep nested packages. Success => produce verified graph; unknown edges => expand scope and block optimized selection; host missing cargo => record blocker, do not claim typecheck success; HEAD moved => invalidate graph.
+Read actual Cargo metadata from each of four workspaces on supported runners or intentionally obtain a trusted metadata artifact. Compare package graph to static TOML analysis, track optional features, target-specific cfg and build/dev edges separately. If a target is omitted, cross-platform regression applies conservatively. If snapshot is stale, invalidate it and re-fetch source HEAD. Expected result: checked dependency mapping for a pinned commit, with errors traced to exact metadata rather than guessed edges.
 
-## +3 — guarded final patch generation with real source merge
+## +3 — Integrated host-facing patch preview
 
-Files: potential `patch_plan.py`, `batch.py`, `tests/test_patch_plan.py`. Given verified dependency DAG, generate one candidate patch in isolation. Detect shared-file edits, ancestor path conflicts, incompatible branch heads, external modifications and untrusted tool outputs. Only independent preflight may proceed ahead of CI. Success => final candidate awaiting mandatory checks; conflicts => isolate/manual merge; changed branch => re-fetch and reconcile; permissions absent => no mutation.
+Use `plan_patch` with concrete guarded file edits, verified observed tree, dependency DAG, trust rules and preflight plan. Compute deterministic final content SHAs and path conflicts; reject missing approvals/HEAD changes. Run allowed read-only checks and negative tests of stale blob, casefold alias, ancestor path, and unknown prerequisites. If all assumptions verified, **only the authorized host** can publish a single atomic commit, then check CI. Expected result: an auditable candidate, not an unattended publisher.
 
-## +4 — controlled real GitHub CI A/B comparison
+## +4 — Reproducible, representative cross-platform CI comparison
 
-Files: potential `experiment_runner.py`, `ci_metrics.py`, reports. Select comparable authorized branches and a fixed set of small actual source changes; conduct matched sequential vs combined commits, with identical mandatory checks and runner environments where possible. Record queue, toolchain, build, tests, retries, source SHAs and uncertainty. On CI failure collect real error logs, fix confirmed causes then rerun the affected job where allowed. Success => statistically grounded results; noisy host/cache state => inconclusive; safety tests fail => stop candidate. No implicit main or PR merge.
-
-Forecast +1..+4 is a conditional, detailed preview; execution requires a separate explicit confirmation and a fresh GitHub observation.
+Use approved independent test branches containing *real comparable Rust/desktop changes* only when such writes are explicitly authorized and no PR/main invariants are affected. Compare identical final source tree, fixed workflow definitions, runner identity and toolchain, queue/setup/compile/test timings; include failure and retry runs with exact logs. If a comparable Rust test is not authorized or toolchain unavailable, report the blocker; do not extend the lightweight Python CI saving percentages to full native builds. Expected result: measured end-to-end benefit or evidence against a rollup, with transparent uncertainty.
