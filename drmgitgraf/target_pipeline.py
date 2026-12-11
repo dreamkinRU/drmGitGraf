@@ -2,6 +2,7 @@
 from dataclasses import dataclass
 from .dependency_graph import Change
 from .manifest_graph import build_graph, CargoGraph
+from .snapshot_refresh import refresh_graph
 from .metadata_compare import MetadataComparison, compare_metadata
 from .patch_plan import Edit, PatchCandidate, plan_patch
 from .preflight import Preflight, WORKFLOWS, plan_preflight
@@ -29,7 +30,9 @@ def plan_final_target(changes: tuple[Change, ...], edits: tuple[Edit, ...],
     The host must still obtain provenance, authorizations, actual test results,
     current Git branch HEAD and use Git Data expected_sha/force=false.
     """
-    graph = build_graph(snapshot)
+    # Preserve diagnostic review for stale snapshots, never authorize them.
+    graph = (refresh_graph(snapshot, observed_head)
+             if snapshot.get('source_sha') == observed_head else build_graph(snapshot))
     patch = plan_patch(changes, edits, observed_blobs, expected_head,
                        observed_head, baseline_paths)
     paths = tuple(sorted({p for change in changes for p in change.paths}))

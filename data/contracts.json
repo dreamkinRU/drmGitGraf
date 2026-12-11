@@ -646,6 +646,22 @@
       "sources": [
         "drmgitgraf/contract_registry.py"
       ]
+    },
+    {
+      "test": "test_snapshot_refresh.RefreshTests.test_prepared_manifest",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/snapshot_refresh.py",
+        "drmgitgraf/sandbox_upstream.py"
+      ]
+    },
+    {
+      "test": "test_snapshot_refresh.RefreshTests.test_tampered_script",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/snapshot_refresh.py",
+        "drmgitgraf/sandbox_upstream.py"
+      ]
     }
   ]
 }
