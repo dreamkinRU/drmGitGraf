@@ -1,0 +1,35 @@
+name: Studio IPC structural evidence
+on:
+  push:
+    branches: [test/target-state-plus4-20261211]
+    paths: ['drmgitgraf/structural_ipc.py', '.github/workflows/ipc-structural.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: dreamkinRU/drmLLMstudio
+          ref: 9f31b7dfeb7f3226071e128a2d66d6c07613eaef
+          path: studio
+          persist-credentials: false
+      - name: Compare pinned source declarations
+        shell: bash
+        run: |
+          test "$(git -C studio rev-parse HEAD)" = 9f31b7dfeb7f3226071e128a2d66d6c07613eaef
+          test "$(git -C studio rev-parse HEAD^{tree})" = cb7b2e1839fe4da70583a75af17514a66ef3f738
+          python3 - <<'PY'
+          from pathlib import Path
+          from drmgitgraf.structural_ipc import compare_structures
+          rust=Path("studio/apps/desktop/src-tauri/src/main.rs").read_text()
+          ts=Path("studio/apps/desktop/src/main.tsx").read_text()
+          differences=compare_structures(rust,ts)
+          if differences:
+              raise SystemExit(str(differences))
+          print("IPC_STRUCTURAL_MATCH 4 declarations; runtime not verified")
+          PY

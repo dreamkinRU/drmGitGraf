@@ -997,6 +997,13 @@
       "sources": [
         "drmgitgraf/typed_ipc.py"
       ]
+    },
+    {
+      "test": "test_structural_ipc.StructuralTests.test_source_mutations",
+      "kind": "experiment",
+      "sources": [
+        "drmgitgraf/structural_ipc.py"
+      ]
     }
   ]
 }
