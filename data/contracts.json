@@ -1,0 +1,651 @@
+{
+  "schema": 1,
+  "baseline": "b9dc1b1b8d942493c3ac297bddf6ce000fe64049",
+  "mapping": "provisional module hints; all tests mandatory",
+  "tests": [
+    {
+      "test": "test_affected.AffectedTests.test_docs_only_not_a_rust_change",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/affected.py"
+      ]
+    },
+    {
+      "test": "test_affected.AffectedTests.test_other_isolated",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/affected.py"
+      ]
+    },
+    {
+      "test": "test_affected.AffectedTests.test_reverse_closure",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/affected.py"
+      ]
+    },
+    {
+      "test": "test_affected.AffectedTests.test_unknown_and_lock_expand",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/affected.py"
+      ]
+    },
+    {
+      "test": "test_affected.AffectedTests.test_unresolved_internal_edges_fail_conservatively",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/affected.py"
+      ]
+    },
+    {
+      "test": "test_batch.BatchTests.test_conflicting_files_must_be_reviewed_even_when_dependent",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/batch.py"
+      ]
+    },
+    {
+      "test": "test_batch.BatchTests.test_empty_plan_is_not_publication",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/batch.py"
+      ]
+    },
+    {
+      "test": "test_batch.BatchTests.test_paths_rejected",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/batch.py"
+      ]
+    },
+    {
+      "test": "test_batch.BatchTests.test_rollup_parallel_and_dependent",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/batch.py"
+      ]
+    },
+    {
+      "test": "test_batch.BatchTests.test_uncertainty_remains_blocked",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/batch.py"
+      ]
+    },
+    {
+      "test": "test_batch.BatchTests.test_unknown_dependency_and_cycles_fail",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/batch.py"
+      ]
+    },
+    {
+      "test": "test_ci_metrics.MetricsTests.test_invalid_time",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/ci_metrics.py"
+      ]
+    },
+    {
+      "test": "test_ci_metrics.MetricsTests.test_log_span_is_only_estimate",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/ci_metrics.py"
+      ]
+    },
+    {
+      "test": "test_ci_metrics.MetricsTests.test_metadata_durations",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/ci_metrics.py"
+      ]
+    },
+    {
+      "test": "test_experiment.ExperimentAdditionalTests.test_negative_costs_and_rounds_rejected",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/experiment.py"
+      ]
+    },
+    {
+      "test": "test_experiment.ExperimentAdditionalTests.test_nonzero_prediction_cost_can_make_rollup_slower",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/experiment.py"
+      ]
+    },
+    {
+      "test": "test_experiment.ExperimentAdditionalTests.test_pessimistic_late_failure_rounds",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/experiment.py"
+      ]
+    },
+    {
+      "test": "test_experiment.ExperimentTests.test_early_defects_same_fixes_and_preflight",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/experiment.py"
+      ]
+    },
+    {
+      "test": "test_experiment.ExperimentTests.test_empty_and_invalid_scenarios",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/experiment.py"
+      ]
+    },
+    {
+      "test": "test_experiment.ExperimentTests.test_late_defect_rollup_requires_retry",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/experiment.py"
+      ]
+    },
+    {
+      "test": "test_experiment.ExperimentTests.test_no_defects_rollup_one_run",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/experiment.py"
+      ]
+    },
+    {
+      "test": "test_flow.FlowTests.test_depths_are_requests_not_claimed_results",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/flow.py"
+      ]
+    },
+    {
+      "test": "test_flow.FlowTests.test_failure_over_pending",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/flow.py"
+      ]
+    },
+    {
+      "test": "test_flow.FlowTests.test_named_complete_ci",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/flow.py"
+      ]
+    },
+    {
+      "test": "test_flow.FlowTests.test_routes",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/flow.py"
+      ]
+    },
+    {
+      "test": "test_manifest_graph.ManifestTests.test_incomplete_root_fails_conservatively",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/manifest_graph.py"
+      ]
+    },
+    {
+      "test": "test_manifest_graph.ManifestTests.test_missing_upstream_forces_all_packages",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/manifest_graph.py"
+      ]
+    },
+    {
+      "test": "test_manifest_graph.ManifestTests.test_outside_repository_path_rejected",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/manifest_graph.py"
+      ]
+    },
+    {
+      "test": "test_manifest_graph.ManifestTests.test_pinned_real_cargo_snapshot",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/manifest_graph.py"
+      ]
+    },
+    {
+      "test": "test_manifest_graph.ManifestTests.test_reverse_closure_without_missing_ups",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/manifest_graph.py"
+      ]
+    },
+    {
+      "test": "test_manifest_graph.ManifestTests.test_strict_git_content_hash",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/manifest_graph.py"
+      ]
+    },
+    {
+      "test": "test_manifest_graph.ManifestTests.test_target_optional_build_and_cross_workspace_edges",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/manifest_graph.py"
+      ]
+    },
+    {
+      "test": "test_manifest_graph.ManifestTests.test_unassigned_dependency_forces_conservative_scope",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/manifest_graph.py"
+      ]
+    },
+    {
+      "test": "test_manifest_graph.ManifestTests.test_unmapped_files_expand_to_all",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/manifest_graph.py"
+      ]
+    },
+    {
+      "test": "test_patch_plan.PatchTests.test_disjoint_new_files_can_form_one_candidate",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/patch_plan.py"
+      ]
+    },
+    {
+      "test": "test_patch_plan.PatchTests.test_file_directory_collision_blocks",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/patch_plan.py"
+      ]
+    },
+    {
+      "test": "test_patch_plan.PatchTests.test_overlapping_changes_block",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/patch_plan.py"
+      ]
+    },
+    {
+      "test": "test_patch_plan.PatchTests.test_safe_candidate_still_cannot_publish",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/patch_plan.py"
+      ]
+    },
+    {
+      "test": "test_patch_plan.PatchTests.test_stale_blob_blocks",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/patch_plan.py"
+      ]
+    },
+    {
+      "test": "test_patch_plan.PatchTests.test_stale_head_blocks",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/patch_plan.py"
+      ]
+    },
+    {
+      "test": "test_patch_plan.PatchTests.test_unexpected_path_blocks",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/patch_plan.py"
+      ]
+    },
+    {
+      "test": "test_patch_plan.PatchTests.test_unknown_dependency_blocks",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/patch_plan.py"
+      ]
+    },
+    {
+      "test": "test_patch_plan.PatchTests.test_unverified_tree_scope_blocks",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/patch_plan.py"
+      ]
+    },
+    {
+      "test": "test_preflight.PreflightTests.test_crate_impact",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/preflight.py"
+      ]
+    },
+    {
+      "test": "test_preflight.PreflightTests.test_docs_no_ci",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/preflight.py"
+      ]
+    },
+    {
+      "test": "test_preflight.PreflightTests.test_fmt_first_and_full_ci_still_required",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/preflight.py"
+      ]
+    },
+    {
+      "test": "test_preflight.PreflightTests.test_missing_toolchain_reports_blocker",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/preflight.py"
+      ]
+    },
+    {
+      "test": "test_preflight.PreflightTests.test_no_arbitrary_shell_commands",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/preflight.py"
+      ]
+    },
+    {
+      "test": "test_preflight.PreflightTests.test_unknown_does_not_skip",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/preflight.py"
+      ]
+    },
+    {
+      "test": "test_preflight.PreflightTests.test_vulkan_lock_impacts_vulkan",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/preflight.py"
+      ]
+    },
+    {
+      "test": "test_real_ab_evidence.RealABEvidenceTests.test_pinned_actions_results_are_separate_from_simulation",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/ci_metrics.py"
+      ]
+    },
+    {
+      "test": "test_safety_regressions.SafetyRegressions.test_ancestor_and_descendant_cannot_share_wave",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/dependency_graph.py"
+      ]
+    },
+    {
+      "test": "test_safety_regressions.SafetyRegressions.test_cancelled_and_pending_is_interrupted",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/dependency_graph.py"
+      ]
+    },
+    {
+      "test": "test_safety_regressions.SafetyRegressions.test_conflicting_paths_inside_change_are_invalid",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/dependency_graph.py"
+      ]
+    },
+    {
+      "test": "test_safety_regressions.SafetyRegressions.test_cross_platform_path_validation",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/dependency_graph.py"
+      ]
+    },
+    {
+      "test": "test_safety_regressions.SafetyRegressions.test_disjoint_prefixes_not_conflict",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/dependency_graph.py"
+      ]
+    },
+    {
+      "test": "test_safety_regressions.SafetyRegressions.test_failure_dominates_cancelled",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/dependency_graph.py"
+      ]
+    },
+    {
+      "test": "test_safety_regressions.SafetyRegressions.test_forecast_does_not_execute",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/dependency_graph.py"
+      ]
+    },
+    {
+      "test": "test_safety_regressions.SafetyRegressions.test_head_mismatch_dominates_other_states",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/dependency_graph.py"
+      ]
+    },
+    {
+      "test": "test_safety_regressions.SafetyRegressions.test_missing_cargo_fails_closed",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/dependency_graph.py"
+      ]
+    },
+    {
+      "test": "test_safety_regressions.SafetyRegressions.test_multiple_workspaces",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/dependency_graph.py"
+      ]
+    },
+    {
+      "test": "test_safety_regressions.SafetyRegressions.test_native_workspace",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/dependency_graph.py"
+      ]
+    },
+    {
+      "test": "test_safety_regressions.SafetyRegressions.test_nested_packages_expand_scope",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/dependency_graph.py"
+      ]
+    },
+    {
+      "test": "test_safety_regressions.SafetyRegressions.test_parent_directory_change_impacts_child_or_expands",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/dependency_graph.py"
+      ]
+    },
+    {
+      "test": "test_safety_regressions.SafetyRegressions.test_sandbox_workspace",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/dependency_graph.py"
+      ]
+    },
+    {
+      "test": "test_safety_regressions.SafetyRegressions.test_skipped_does_not_mean_success",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/dependency_graph.py"
+      ]
+    },
+    {
+      "test": "test_safety_regressions.SafetyRegressions.test_tauri_workspace",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/dependency_graph.py"
+      ]
+    },
+    {
+      "test": "test_safety_regressions.SafetyRegressions.test_timeout_interrupted",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/dependency_graph.py"
+      ]
+    },
+    {
+      "test": "test_safety_regressions.SafetyRegressions.test_unknown_rust_workspace_does_not_silently_run_root",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/dependency_graph.py"
+      ]
+    },
+    {
+      "test": "test_safety_regressions.SafetyRegressions.test_unverified_dependency_graph_expands_scope",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/dependency_graph.py"
+      ]
+    },
+    {
+      "test": "test_safety_regressions.SafetyRegressions.test_windows_case_alias_conflicts",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/dependency_graph.py"
+      ]
+    },
+    {
+      "test": "test_stress.StressTests.test_hundred_changes",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/dependency_graph.py"
+      ]
+    },
+    {
+      "test": "test_stress.StressTests.test_large_cycle_detected",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/dependency_graph.py"
+      ]
+    },
+    {
+      "test": "test_stress.StressTests.test_ten_changes",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/dependency_graph.py"
+      ]
+    },
+    {
+      "test": "test_stress.StressTests.test_thousand_changes",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/dependency_graph.py"
+      ]
+    },
+    {
+      "test": "test_target_pipeline.TargetPipelineTests.test_metadata_inconsistent_reverts_full_ci",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/target_pipeline.py"
+      ]
+    },
+    {
+      "test": "test_target_pipeline.TargetPipelineTests.test_missing_metadata_forces_full_ci",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/target_pipeline.py"
+      ]
+    },
+    {
+      "test": "test_target_pipeline.TargetPipelineTests.test_stale_head_blocks",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/target_pipeline.py"
+      ]
+    },
+    {
+      "test": "test_target_pipeline.TargetPipelineTests.test_stale_unknown_graph_blocks",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/target_pipeline.py"
+      ]
+    },
+    {
+      "test": "test_target_pipeline.TargetPipelineTests.test_verifiable_metadata_allows_review_but_never_write_authority",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/target_pipeline.py"
+      ]
+    },
+    {
+      "test": "test_upstream_and_metadata.UpstreamAndMetadataTests.test_bogus_external_attestation_remains_unresolved",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/sandbox_upstream.py"
+      ]
+    },
+    {
+      "test": "test_upstream_and_metadata.UpstreamAndMetadataTests.test_external_not_implicitly_trusted",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/sandbox_upstream.py"
+      ]
+    },
+    {
+      "test": "test_upstream_and_metadata.UpstreamAndMetadataTests.test_metadata_is_not_full_resolver_evidence",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/sandbox_upstream.py"
+      ]
+    },
+    {
+      "test": "test_upstream_and_metadata.UpstreamAndMetadataTests.test_metadata_package_mismatch_blocks",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/sandbox_upstream.py"
+      ]
+    },
+    {
+      "test": "test_upstream_and_metadata.UpstreamAndMetadataTests.test_metadata_source_mismatch_fails",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/sandbox_upstream.py"
+      ]
+    },
+    {
+      "test": "test_upstream_and_metadata.UpstreamAndMetadataTests.test_pinned_external_closes_one_path_edge",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/sandbox_upstream.py"
+      ]
+    },
+    {
+      "test": "test_upstream_and_metadata.UpstreamAndMetadataTests.test_pinned_upstream_content_and_provenance",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/sandbox_upstream.py"
+      ]
+    },
+    {
+      "test": "test_upstream_and_metadata.UpstreamAndMetadataTests.test_real_manifest_snapshot_and_root_metadata",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/sandbox_upstream.py"
+      ]
+    },
+    {
+      "test": "test_upstream_and_metadata.UpstreamAndMetadataTests.test_source_commit_mismatch_fails",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/sandbox_upstream.py"
+      ]
+    },
+    {
+      "test": "test_upstream_and_metadata.UpstreamAndMetadataTests.test_upstream_pin_or_manifest_tamper_fails",
+      "kind": "review",
+      "sources": [
+        "drmgitgraf/sandbox_upstream.py"
+      ]
+    },
+    {
+      "test": "test_snapshot_refresh.RefreshTests.test_refresh_and_stale",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/snapshot_refresh.py"
+      ]
+    },
+    {
+      "test": "test_contract_registry.RegistryTests.test_coverage",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/contract_registry.py"
+      ]
+    }
+  ]
+}
