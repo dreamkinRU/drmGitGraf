@@ -21,6 +21,8 @@ class TargetReview:
     publishable: bool = False
     modeled_edges: tuple = ()
     inventory: Inventory | None = None
+    resolution: object = None
+    contract_candidates: tuple = ()
 
 
 def plan_final_target(changes: tuple[Change, ...], edits: tuple[Edit, ...],
@@ -28,7 +30,8 @@ def plan_final_target(changes: tuple[Change, ...], edits: tuple[Edit, ...],
                       observed_head: str, baseline_paths: tuple[str, ...],
                       snapshot: dict, available_tools: frozenset[str],
                       metadata_summaries: tuple[dict, ...] = (),
-                      sandbox_evidence=None, preparation_script=None) -> TargetReview:
+                      sandbox_evidence=None, preparation_script=None,
+                      full_metadata=None, contract_rows=()) -> TargetReview:
     """Prepare one patch and conservative checks with explicit missing evidence.
 
     The host must still obtain provenance, authorizations, actual test results,
@@ -46,7 +49,11 @@ def plan_final_target(changes: tuple[Change, ...], edits: tuple[Edit, ...],
     paths = tuple(sorted({p for change in changes for p in change.paths}))
     preflight = plan_preflight(paths, available_tools)
     checks = tuple(compare_metadata(graph, summary) for summary in metadata_summaries)
-    blockers = list(patch.blockers) + list(preflight.blocked) + list(graph.unresolved)
+    from .resolved_metadata import parse_resolution
+    from .contract_registry import affected_contracts
+    resolution = parse_resolution(full_metadata) if full_metadata is not None else None
+    candidates = affected_contracts(contract_rows, paths)
+    blockers = list(inventory.blockers) + list(patch.blockers) + list(preflight.blocked) + list(graph.unresolved)
     blockers.extend(f'metadata mismatch in {m.workspace}: {problem}' for m in checks for problem in m.discrepancies)
     observed = {m.workspace for m in checks if m.partial_verified}
     roots = {n.workspace for n in graph.nodes}
@@ -60,4 +67,4 @@ def plan_final_target(changes: tuple[Change, ...], edits: tuple[Edit, ...],
     ci = WORKFLOWS
     return TargetReview(graph, checks, patch, preflight, ci,
                         tuple(sorted(set(blockers))), not blockers and patch.ready_for_host_review,
-                        modeled_edges=modeled_edges, inventory=inventory)
+                        modeled_edges=modeled_edges, inventory=inventory, resolution=resolution, contract_candidates=candidates)

@@ -24,3 +24,10 @@ def validate_registry(root, suite):
             if source not in {p.relative_to(root).as_posix() for p in (root / 'drmgitgraf').glob('*.py')}:
                 raise ValueError('unknown source')
     return tuple(rows)
+
+def affected_contracts(rows, paths):
+    """Advisory only: unknown mappings and invariants remain in scope."""
+    from .dependency_graph import paths_overlap
+    return tuple(sorted(row['test'] for row in rows
+                        if row['kind'] in ('review','invariant')
+                        or any(paths_overlap(p,s) for p in paths for s in row['sources'])))

@@ -166,10 +166,13 @@
     },
     {
       "test": "test_flow.FlowTests.test_named_complete_ci",
-      "kind": "review",
+      "kind": "invariant",
       "sources": [
         "drmgitgraf/flow.py"
-      ]
+      ],
+      "contract": "CI-001",
+      "version": 1,
+      "guarantee": "All seven named checks must match HEAD"
     },
     {
       "test": "test_flow.FlowTests.test_routes",
@@ -271,17 +274,23 @@
     },
     {
       "test": "test_patch_plan.PatchTests.test_stale_blob_blocks",
-      "kind": "review",
+      "kind": "invariant",
       "sources": [
         "drmgitgraf/patch_plan.py"
-      ]
+      ],
+      "contract": "PATCH-001",
+      "version": 1,
+      "guarantee": "Stale blob blocks patch"
     },
     {
       "test": "test_patch_plan.PatchTests.test_stale_head_blocks",
-      "kind": "review",
+      "kind": "invariant",
       "sources": [
         "drmgitgraf/patch_plan.py"
-      ]
+      ],
+      "contract": "HEAD-001",
+      "version": 1,
+      "guarantee": "Stale HEAD blocks review"
     },
     {
       "test": "test_patch_plan.PatchTests.test_unexpected_path_blocks",
@@ -404,10 +413,13 @@
     },
     {
       "test": "test_safety_regressions.SafetyRegressions.test_forecast_does_not_execute",
-      "kind": "review",
+      "kind": "invariant",
       "sources": [
-        "drmgitgraf/dependency_graph.py"
-      ]
+        "drmgitgraf/flow.py"
+      ],
+      "contract": "EXEC-001",
+      "version": 1,
+      "guarantee": "Forecast does not execute"
     },
     {
       "test": "test_safety_regressions.SafetyRegressions.test_head_mismatch_dominates_other_states",
@@ -544,10 +556,13 @@
     },
     {
       "test": "test_target_pipeline.TargetPipelineTests.test_stale_head_blocks",
-      "kind": "review",
+      "kind": "invariant",
       "sources": [
         "drmgitgraf/target_pipeline.py"
-      ]
+      ],
+      "contract": "HEAD-001",
+      "version": 1,
+      "guarantee": "Stale HEAD blocks review"
     },
     {
       "test": "test_target_pipeline.TargetPipelineTests.test_stale_unknown_graph_blocks",
@@ -579,10 +594,13 @@
     },
     {
       "test": "test_upstream_and_metadata.UpstreamAndMetadataTests.test_metadata_is_not_full_resolver_evidence",
-      "kind": "review",
+      "kind": "invariant",
       "sources": [
-        "drmgitgraf/sandbox_upstream.py"
-      ]
+        "drmgitgraf/metadata_compare.py"
+      ],
+      "contract": "DEP-001",
+      "version": 1,
+      "guarantee": "Partial metadata never certifies full resolution"
     },
     {
       "test": "test_upstream_and_metadata.UpstreamAndMetadataTests.test_metadata_package_mismatch_blocks",
@@ -684,6 +702,16 @@
       "sources": [
         "drmgitgraf/dependency_inventory.py"
       ]
+    },
+    {
+      "test": "test_resolved_metadata.ResolutionTests.test_resolution_and_missing_node",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/resolved_metadata.py"
+      ],
+      "contract": "DEP-002",
+      "version": 1,
+      "guarantee": "Incomplete resolver graph is rejected"
     }
   ]
 }

@@ -51,7 +51,8 @@ class TargetPipelineTests(unittest.TestCase):
                   'resolve_present':False,
                   'packages':[{'name':'base','directory':'crates/base','dependencies':[]}]}
         r=self.candidate(extra=(metadata,))
-        self.assertTrue(r.ready_for_host_review, r.blockers)
+        self.assertFalse(r.ready_for_host_review, r.blockers)
+        self.assertIn('full Cargo feature resolution not observed', r.blockers)
         self.assertFalse(r.publishable)
         self.assertEqual(r.required_ci, WORKFLOWS)
         self.assertFalse(r.metadata[0].full_resolution_verified)
