@@ -1004,6 +1004,14 @@
       "sources": [
         "drmgitgraf/structural_ipc.py"
       ]
+    },
+    {
+      "test": "test_readiness_evidence.ObservedTests.test_exact_identity_and_runtime_blocker",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/readiness_evidence.py",
+        "drmgitgraf/release_readiness.py"
+      ]
     }
   ]
 }
