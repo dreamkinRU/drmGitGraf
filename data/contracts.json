@@ -924,6 +924,33 @@
         "drmgitgraf/dependency_graph.py",
         "drmgitgraf/test_intelligence.py"
       ]
+    },
+    {
+      "test": "test_forecast.ForecastTests.test_stale_head_never_authorizes_publication",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/forecast.py",
+        "drmgitgraf/flow.py",
+        "drmgitgraf/dependency_graph.py"
+      ]
+    },
+    {
+      "test": "test_forecast.ForecastTests.test_failure_and_conflict_conditions",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/forecast.py",
+        "drmgitgraf/flow.py",
+        "drmgitgraf/dependency_graph.py"
+      ]
+    },
+    {
+      "test": "test_forecast.ForecastTests.test_timing_separates_queue_runner_and_tests",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/forecast.py",
+        "drmgitgraf/flow.py",
+        "drmgitgraf/dependency_graph.py"
+      ]
     }
   ]
 }
