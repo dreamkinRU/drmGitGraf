@@ -1,6 +1,8 @@
 """Pure, non-executing drmGitGraf decision model. Never publishes GitHub data."""
 from dataclasses import dataclass
 from enum import Enum
+import re
+from .preflight import WORKFLOWS
 
 
 class Signal(str, Enum):
@@ -31,25 +33,39 @@ ROUTES = {
 
 
 @dataclass(frozen=True)
+class CheckEvidence:
+    name: str
+    head: str
+    status: str
+
+
+@dataclass(frozen=True)
 class Evidence:
     expected_head: str
     observed_head: str | None
-    checks: tuple[str, ...]
+    checks: tuple[str | CheckEvidence, ...]
 
     def classify(self) -> Signal:
         if self.observed_head is None:
             return Signal.UNKNOWN
         if self.expected_head != self.observed_head:
             return Signal.HEAD_CHANGED
+        named = tuple(c for c in self.checks if isinstance(c, CheckEvidence))
+        statuses = tuple(c.status if isinstance(c, CheckEvidence) else c for c in self.checks)
+        if any(c.head != self.expected_head for c in named):
+            return Signal.UNKNOWN
         if not self.checks:
             return Signal.UNKNOWN
-        if any(c == 'failure' for c in self.checks):
+        if any(c == 'failure' for c in statuses):
             return Signal.FAILED
-        if any(c in ('cancelled', 'timed_out', 'action_required', 'stale') for c in self.checks):
+        if any(c in ('cancelled', 'timed_out', 'action_required', 'stale') for c in statuses):
             return Signal.INTERRUPTED
-        if any(c in ('pending', 'in_progress', 'queued') for c in self.checks):
+        if any(c in ('pending', 'in_progress', 'queued') for c in statuses):
             return Signal.PENDING
-        if all(c == 'success' for c in self.checks):
+        if (all(c == 'success' for c in statuses)
+                and len(named) == len(self.checks) == len(WORKFLOWS)
+                and {c.name for c in named} == set(WORKFLOWS)
+                and re.fullmatch(r'[0-9a-f]{40}', self.expected_head)):
             return Signal.PASSED
         return Signal.UNKNOWN
 

@@ -1,4 +1,6 @@
 import unittest
+from drmgitgraf.flow import CheckEvidence
+from drmgitgraf.preflight import WORKFLOWS
 from drmgitgraf.flow import Action, Evidence, Signal, cycle_requests, forecast_requests, next_step
 
 
@@ -8,7 +10,7 @@ class FlowTests(unittest.TestCase):
 
     def test_routes(self):
         cases = [
-            (self.evidence(), Action.ADVANCE),
+            (self.evidence(), Action.DIAGNOSE),
             (self.evidence(('failure', 'success')), Action.REPAIR),
             (self.evidence(('in_progress', 'success')), Action.REVIEW),
             (self.evidence((), 'abc'), Action.DIAGNOSE),
@@ -18,6 +20,15 @@ class FlowTests(unittest.TestCase):
         for evidence, action in cases:
             with self.subTest(evidence=evidence):
                 self.assertEqual(next_step(evidence).action, action)
+
+    def test_named_complete_ci(self):
+        head = 'a' * 40
+        checks = tuple(CheckEvidence(n, head, 'success') for n in WORKFLOWS)
+        self.assertEqual(Evidence(head, head, checks).classify(), Signal.PASSED)
+        for bad in (checks[:-1], checks[:-1] + checks[:1],
+                    checks[:-1] + (CheckEvidence(WORKFLOWS[-1], 'b'*40, 'success'),),
+                    ('success',)*7):
+            self.assertEqual(Evidence(head, head, bad).classify(), Signal.UNKNOWN)
 
     def test_failure_over_pending(self):
         self.assertEqual(next_step(self.evidence(('pending', 'failure'))).signal, Signal.FAILED)
