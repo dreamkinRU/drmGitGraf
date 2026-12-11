@@ -29,6 +29,8 @@ def _validate_rows(data):
             raise ValueError("invalid classification or sources")
         ids.append(row["test"])
         contract = row.get("contract")
+        if contract is None and ("version" in row or "guarantee" in row):
+            raise ValueError("orphan contract fields")
         if contract is not None:
             if (type(contract) is not str or not contract
                     or type(row.get("version")) is not int or row["version"] <= 0
@@ -82,6 +84,7 @@ def validate_transition(previous, current, migrations=()):
                 or not migration["reason"].strip()):
             raise ValueError("migration approval, versions and reason required")
         approvals[migration["test"]] = migration
+    used = set()
     for test, old in before.items():
         new = after[test]
         if old["kind"] == "invariant" and new["kind"] != "invariant":
@@ -99,8 +102,11 @@ def validate_transition(previous, current, migrations=()):
                         or m["from_version"] != prev_version
                         or m["to_version"] != next_version):
                     raise ValueError("changed contract requires approved version migration")
+                used.add(test)
         elif new.get("contract") and new["kind"] == "migration":
             raise ValueError("new contract cannot masquerade as migration")
+    if set(approvals) != used:
+        raise ValueError("unused migration approval")
     return True
 
 

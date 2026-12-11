@@ -38,3 +38,14 @@ class ContractMigrationTests(unittest.TestCase):
         rows = ({"test": "a", "kind": "implementation", "sources": ["drmgitgraf/flow.py"]},
                 {"test": "b", "kind": "experiment", "sources": ["drmgitgraf/flow.py"]})
         self.assertEqual(affected_contracts(rows, ("README.md",)), ("a", "b"))
+
+    def test_orphan_fields_and_unused_approval(self):
+        data = {"schema": 1, "tests": [row()]}
+        orphan = row()
+        del orphan["contract"]
+        with self.assertRaises(ValueError):
+            validate_transition(data, {"schema": 1, "tests": [orphan]})
+        approval = {"test": row()["test"], "from_version": 1, "to_version": 2,
+                    "approval_ref": "review", "reason": "unused"}
+        with self.assertRaises(ValueError):
+            validate_transition(data, data, (approval,))

@@ -43,7 +43,9 @@ def inspect_ipc(snapshot, expected_head):
         if path.endswith((".ts", ".tsx")):
             seen_ts = True
             calls.update((path, match.group(2)) for match in _INVOKE.finditer(content))
-            if "invoke(" in content and not any(p == path for p, _ in calls):
+            # A literal call must not hide another dynamic call in the same file.
+            possible = len(re.findall(r"\binvoke\s*(?:<[^;\n()]*>)?\s*\(", content))
+            if possible > len(list(_INVOKE.finditer(content))):
                 blockers.add(f"dynamic or unparsed IPC invoke: {path}")
         elif path.endswith(".rs"):
             seen_rust = True

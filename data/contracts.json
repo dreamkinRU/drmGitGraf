@@ -886,6 +886,13 @@
       "sources": [
         "drmgitgraf/sandbox_upstream.py"
       ]
+    },
+    {
+      "test": "test_contract_migration.ContractMigrationTests.test_orphan_fields_and_unused_approval",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/contract_registry.py"
+      ]
     }
   ]
 }
