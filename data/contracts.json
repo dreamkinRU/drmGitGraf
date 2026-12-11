@@ -893,6 +893,22 @@
       "sources": [
         "drmgitgraf/contract_registry.py"
       ]
+    },
+    {
+      "test": "test_intelligence.IntelligenceTests.test_generated_differential",
+      "kind": "experiment",
+      "sources": [
+        "drmgitgraf/dependency_graph.py",
+        "drmgitgraf/test_intelligence.py"
+      ]
+    },
+    {
+      "test": "test_intelligence.IntelligenceTests.test_mutant_conflict",
+      "kind": "experiment",
+      "sources": [
+        "drmgitgraf/dependency_graph.py",
+        "drmgitgraf/test_intelligence.py"
+      ]
     }
   ]
 }
