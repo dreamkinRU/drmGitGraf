@@ -1059,6 +1059,30 @@
         "drmgitgraf/recovery.py",
         "drmgitgraf/technical_readiness.py"
       ]
+    },
+    {
+      "test": "test_observed_engines.ObservedEnginesTests.test_scoped_webview_runtime_and_blockers",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/provenance.py",
+        "drmgitgraf/readiness_evidence.py"
+      ]
+    },
+    {
+      "test": "test_observed_engines.ObservedEnginesTests.test_runtime_rejects_workflow_marker_and_stale_head",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/provenance.py",
+        "drmgitgraf/readiness_evidence.py"
+      ]
+    },
+    {
+      "test": "test_observed_engines.ObservedEnginesTests.test_each_kind_requires_matching_workflow",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/provenance.py",
+        "drmgitgraf/readiness_evidence.py"
+      ]
     }
   ]
 }

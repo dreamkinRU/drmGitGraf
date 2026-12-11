@@ -29,6 +29,7 @@ class TargetReview:
     technical_status: object = None
     recovery_action: str = ''
     reusable_checks: tuple = ()
+    runtime_diagnostics: object = None
 
 
 def plan_final_target(changes: tuple[Change, ...], edits: tuple[Edit, ...],
@@ -117,6 +118,15 @@ def plan_final_target(changes: tuple[Change, ...], edits: tuple[Edit, ...],
         readiness_captures = ()
         readiness_source_commit = {}
     readiness = review_observed(result, readiness_captures, collector_head, readiness_source_commit, collector_commit)
+    from .provenance import runtime_status
+    runtime_diagnostics = None
+    if collector_commit and readiness_source_commit:
+        for claim, run, job, log in readiness_captures:
+            if claim.kind == 'runtime':
+                try:
+                    runtime_diagnostics = runtime_status(claim, run, job, log, collector_commit, readiness_source_commit)
+                except (ValueError, KeyError, TypeError):
+                    pass
     from .technical_readiness import assess
     from .recovery import recover
     from .ci_reuse import reusable
@@ -124,4 +134,4 @@ def plan_final_target(changes: tuple[Change, ...], edits: tuple[Edit, ...],
                                     if name in ci and reusable(previous, current, name)}))
     return replace(result, readiness=readiness, technical_status=assess(readiness),
                    recovery_action=recover(Evidence(expected_head, observed_head, tuple(ci_checks)), intended_commit),
-                   reusable_checks=reusable_checks)
+                   reusable_checks=reusable_checks, runtime_diagnostics=runtime_diagnostics)

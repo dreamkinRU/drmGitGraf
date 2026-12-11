@@ -34,6 +34,9 @@ def verify_check(claim, run, job, expected_collector, source_commit, log):
         records=[json.loads(line[len("REPEATED_MODEL_TIMING "):]) for line in lines if line.startswith("REPEATED_MODEL_TIMING ")]
         if job.get("name") != "repeat" or len(records)!=1 or len(records[0]["samples"])!=5 or summarize(records[0]["samples"])!=records[0]["summary"]:
             raise ValueError("benchmark evidence absent")
+    elif claim.kind == "runtime":
+        if job.get("name") != "runtime" or "IPC_WEBVIEW_PROBE_PASS status hardware history-errors; cancellation and history-success unverified" not in lines:
+            raise ValueError("WebView runtime evidence absent")
     else:
         raise ValueError("unsupported evidence kind")
     return claim
@@ -54,7 +57,11 @@ def review_observed(target, captures, expected_collector, source_commit, collect
     for kind in ("structural","mutation","benchmark"):
         if kind not in accepted:
             blockers.add(kind+" evidence incomplete")
-    blockers.add("IPC runtime evidence incomplete")
+    if "runtime" in accepted:
+        blockers.add("IPC successful-history evidence incomplete")
+        blockers.add("IPC cancellation command absent in pinned Studio")
+    else:
+        blockers.add("IPC runtime evidence incomplete")
     if not target.ready_for_host_review:
         blockers.add("target review incomplete")
     return Readiness(tuple(sorted(blockers)))
