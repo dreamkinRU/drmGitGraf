@@ -74,14 +74,14 @@ def next_step(evidence: Evidence) -> Preview:
 
 
 def forecast_requests(depth: int) -> tuple[str, ...]:
-    """Ten UI preview depths; no operation is executed by selection."""
-    if type(depth) is not int or depth not in range(1, 11):
-        raise ValueError('Only +1 through +10 forecast depths supported')
+    """Five UI preview depths; no operation is executed by selection."""
+    if type(depth) is not int or depth not in range(1, 6):
+        raise ValueError('Only +1 through +5 forecast depths supported')
     return tuple(f'preview conditional target state at depth {n}' for n in range(1, depth + 1))
 
 
 def cycle_requests(count: int) -> tuple[str, ...]:
     """Host-confirmed, sequential cycles; never assert outcomes in advance."""
-    if type(count) is not int or count not in range(1, 11):
-        raise ValueError('Only +1 through +10 requested cycles supported')
+    if type(count) is not int or count not in range(1, 6):
+        raise ValueError('Only +1 through +5 requested cycles supported')
     return tuple('observe, classify, act only with permission, verify, re-plan' for _ in range(count))

@@ -28,6 +28,6 @@ This is analogous to a rollup but is not a git merge algorithm, nor a bypass of 
 4. Review conflicts and unknowns, perform real affected tests and security checks.
 5. Re-fetch exact HEAD/branch, validate target and approvals. Publish a fast-forward commit atomically with `expected_sha`, `force=false` only if authorized.
 6. Run mandatory workflows; if any fail, retrieve exact logs and repair confirmed causes, then revalidate.
-7. Report verified results and regenerate +1–+4 forecast; never claim future branch results occurred.
+7. Report verified results and regenerate +1–+5 forecast; never claim future branch results occurred.
 
 The repository itself has no GitHub credentials, process launcher or automated publisher.

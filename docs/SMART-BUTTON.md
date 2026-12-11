@@ -4,13 +4,13 @@
 
 The complete executable task text must remain visible. Show repository, target/base branch, last *observed* HEAD, inspected files, trust restrictions, explicit write permissions, command/test plan, evidence, and final acceptance criteria. Do not truncate the detailed plan into a one-line heading; show verified outcome and unresolved blockers alongside it.
 
-## Buttons +1, +2, +3, +4
+## Buttons +1, +2, +3, +4, +5
 
-A button **selects a detailed forecast depth; clicking it must not start tool execution or GitHub publication**. Selecting +N displays the predicted target state N dependent steps ahead, not N unconditional commits or four guaranteed CI runs. Forecast text must contain concrete paths, prerequisite reads, expected operations, alternative results (success, CI failure, pending, changed HEAD, unavailable tool), preparation that can be safely done independently, mandatory checks and criteria for accepting a result. Unknowns remain unknown.
+A button **selects a detailed forecast depth; clicking it must not start tool execution or GitHub publication**. Selecting +N displays the predicted target state N dependent steps ahead, not N unconditional commits or five guaranteed CI runs. Forecast text must contain concrete paths, prerequisite reads, expected operations, alternative results (success, CI failure, pending, changed HEAD, unavailable tool), preparation that can be safely done independently, mandatory checks and criteria for accepting a result. Unknowns remain unknown.
 
 A separate explicit "Confirm execution" control asks the host to attempt the target state. The host refreshes HEAD/CI before acting, batches compatible changes, reroutes on evidence, and reports what actually happened. Never treat a preview or speculatively prepared patch as a completed cycle.
 
-The transfer icon copies step zero, observed evidence, all four detailed forecasts, constraints and the current repository target, then offers a new chat. Opening a URL cannot guarantee a new tab or automatically submit clipboard contents.
+The transfer icon copies step zero, observed evidence, all five detailed forecasts, constraints and the current repository target, then offers a new chat. Opening a URL cannot guarantee a new tab or automatically submit clipboard contents.
 
 ## Reporting and limits
 
