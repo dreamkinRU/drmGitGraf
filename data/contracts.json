@@ -959,6 +959,14 @@
         "drmgitgraf/target_pipeline.py",
         "drmgitgraf/forecast.py"
       ]
+    },
+    {
+      "test": "test_evidence_decode.DecodeTests.test_complete_and_incomplete_capture",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/evidence_decode.py",
+        "drmgitgraf/resolution_evidence.py"
+      ]
     }
   ]
 }

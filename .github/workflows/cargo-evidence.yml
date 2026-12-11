@@ -24,7 +24,22 @@ jobs:
           ref: 9f31b7dfeb7f3226071e128a2d66d6c07613eaef
           path: studio
           persist-credentials: false
+      - name: Prepare pinned Sandbox upstream
+        if: matrix.workspace == 'tools/sandbox-compat'
+        working-directory: studio
+        shell: bash
+        run: |
+          git init tools/sandbox-compat/upstream
+          git -C tools/sandbox-compat/upstream remote add origin https://github.com/TarunKurella/sandboxrs-windows.git
+          git -C tools/sandbox-compat/upstream fetch --depth 1 origin 81e14e5567fab1b88236e0b89c6741e8aa5f8f58
+          git -C tools/sandbox-compat/upstream checkout --detach FETCH_HEAD
+          test "$(git -C tools/sandbox-compat/upstream rev-parse HEAD)" = 81e14e5567fab1b88236e0b89c6741e8aa5f8f58
+          python tools/sandbox-compat/prepare_upstream.py
+          python tools/sandbox-compat/prepare_native_fixture.py
+      - name: Select pinned Rust
+        run: rustup toolchain install 1.90.0 --profile minimal
       - name: Collect locked metadata
         env:
+          RUSTUP_TOOLCHAIN: '1.90.0'
           WORKSPACE: ${{ matrix.workspace }}
         run: python3 -m drmgitgraf.collect_cargo studio "$WORKSPACE" 9f31b7dfeb7f3226071e128a2d66d6c07613eaef cb7b2e1839fe4da70583a75af17514a66ef3f738
