@@ -1,9 +1,14 @@
-"""Technical status is independent of release authority."""
+"""Evidence-bound technical status; never grants release or Git write authority."""
 from dataclasses import dataclass
 
 @dataclass(frozen=True)
 class TechnicalStatus:
     blockers: tuple
+    verified_evidence: tuple = ()
+    studio_ci_state: str = "unknown"
+    collector_head: str = ""
+    studio_head: str = ""
+
     @property
     def technically_ready(self):
         return not self.blockers
@@ -14,3 +19,38 @@ class TechnicalStatus:
 
 def assess(readiness):
     return TechnicalStatus(tuple(sorted(set(readiness.blockers))))
+
+def assess_observed(target, captures, collector_commit, studio_commit, studio_checks=()):
+    """Independently observed run/job/commit/log claims and seven Studio CI gates.
+
+    All captures must bind to the exact same collector commit. Historical
+    runtime probes are not upgraded to evidence for newer collector HEADs.
+    """
+    from .readiness_evidence import review_observed
+    from .provenance import verify_kind
+    from .flow import Evidence, Signal
+    from .preflight import WORKFLOWS
+
+    collector_head = collector_commit.get("sha", "") if type(collector_commit) is dict else ""
+    studio_head = studio_commit.get("sha", "") if type(studio_commit) is dict else ""
+    readiness = review_observed(target, captures, collector_head, studio_commit or {}, collector_commit)
+    verified = set()
+    for claim, run, job, log in captures:
+        try:
+            verified.add(verify_kind(claim, run, job, log, collector_commit, studio_commit).kind)
+        except (ValueError, KeyError, TypeError, AttributeError):
+            pass
+
+    gate = Evidence(studio_head, studio_head, tuple(studio_checks)).classify()
+    blockers = set(readiness.blockers)
+    if gate is not Signal.PASSED:
+        blockers.add("seven Studio platform CI gates not independently verified")
+    # Existing read-only diagnostics cannot prove a successful history read or
+    # a cancellation command absent from the pinned Studio revision.
+    if "runtime" in verified:
+        blockers.add("IPC successful-history evidence incomplete")
+        blockers.add("IPC cancellation command absent in pinned Studio")
+    return TechnicalStatus(
+        tuple(sorted(blockers)), tuple(sorted(verified)), gate.value,
+        collector_head, studio_head,
+    )

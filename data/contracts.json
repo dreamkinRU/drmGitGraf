@@ -1107,6 +1107,26 @@
         "drmgitgraf/recovery.py",
         "drmgitgraf/ci_reuse.py"
       ]
+    },
+    {
+      "test": "test_technical_observed.TechnicalObservedTests.test_scoped_runtime_with_all_studio_gates_still_blocks_release",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/technical_readiness.py",
+        "drmgitgraf/provenance.py",
+        "drmgitgraf/readiness_evidence.py",
+        "drmgitgraf/flow.py"
+      ]
+    },
+    {
+      "test": "test_technical_observed.TechnicalObservedTests.test_missing_studio_gates_and_stale_runtime_provenance",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/technical_readiness.py",
+        "drmgitgraf/provenance.py",
+        "drmgitgraf/readiness_evidence.py",
+        "drmgitgraf/flow.py"
+      ]
     }
   ]
 }
