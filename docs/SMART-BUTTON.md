@@ -1,24 +1,21 @@
-# drmSmartBtn v0.1 — UI and execution contract
+# drmSmartBtn v0.2 — detailed step zero and forecast buttons
 
-## Required footer, every response
+## Always-visible step 0
 
-Always show **the last verified result** and **the next visible step preview**, immediately adjacent to three compact buttons:
-- `+1` — request **one actual additional adaptive cycle**; execute actions through authorized tools, observe the outcome, then derive the following preview.
-- `+2` — request **two sequential adaptive cycles**; re-observe and recompute after cycle 1. Never guess the second outcome.
-- icon-only **transfer** — copy a minimal continuation request and open a new chat. Opening a URL cannot guarantee a new browser tab, automatic insertion, or sending the copied request; explain host limitations.
+The complete executable task text must remain visible. Show repository, target/base branch, last *observed* HEAD, inspected files, trust restrictions, explicit write permissions, command/test plan, evidence, and final acceptance criteria. Do not truncate the detailed plan into a one-line heading; show verified outcome and unresolved blockers alongside it.
 
-The preview is the **next executable action**, not a promised response. Never hide it behind a selector. Include repository, PR/branch, last verified HEAD, safety constraints, pending checks, and button rules in the transfer text, but **do not claim a cached HEAD is current**.
+## Buttons +1, +2, +3, +4
 
-## Completion evidence
+A button **selects a detailed forecast depth; clicking it must not start tool execution or GitHub publication**. Selecting +N displays the predicted target state N dependent steps ahead, not N unconditional commits or four guaranteed CI runs. Forecast text must contain concrete paths, prerequisite reads, expected operations, alternative results (success, CI failure, pending, changed HEAD, unavailable tool), preparation that can be safely done independently, mandatory checks and criteria for accepting a result. Unknowns remain unknown.
 
-Each cycle records the requested operation, concrete tools used, observed state, changes committed (if any), and the reason for the next action. A cycle without external verification must be marked **blocked/partial**, never complete. Source inspection and independent review are genuine read-only cycles when checks remain pending. A code patch without publication is not a published fix. Never claim CI success from an in-progress workflow.
+A separate explicit "Confirm execution" control asks the host to attempt the target state. The host refreshes HEAD/CI before acting, batches compatible changes, reroutes on evidence, and reports what actually happened. Never treat a preview or speculatively prepared patch as a completed cycle.
 
-If a confirmed failure is repairable, address it before unrelated feature work; recheck the result. If further checks are pending, use a safe independent task. Avoid repeating a failed action blindly. If state changes unexpectedly, refresh source and re-plan.
+The transfer icon copies step zero, observed evidence, all four detailed forecasts, constraints and the current repository target, then offers a new chat. Opening a URL cannot guarantee a new tab or automatically submit clipboard contents.
 
-## Safety and publishing
+## Reporting and limits
 
-Never bypass authorization, audit, trust boundaries or generation readiness, including CHAT-06, SEC-01 and TRUST-01 where applicable. A GitHub lease is **not** publication authority. Writes must target only explicitly authorized repositories/branches with verified expected SHA and non-force fast-forward where supported. Recheck branch/PR invariants; no implicit merges, base/main edits or draft conversion. Never assert that an action happened unless the tool confirms it.
+After two **actually completed** stages, produce a detailed `reports/cycles-XXX-YYY.md` report: initial observations, expectations, real mistakes, corrections, unresolved uncertainties, source links, exact SHA, checks run, checks omitted, and causal explanation. Clearly distinguish forecasts from facts. When not enough stages were completed, report partial progress rather than fabricate an artifact.
 
-## Button-to-host boundary
+No button itself has direct GitHub write permissions; an authenticated host must enforce `expected_sha`, `force=false`, branch/PR rules, required tests, and explicit authorization. Never change drmLLMstudio main, PR #154 or PR #155 while working in drmGitGraf. Safety constraints CHAT-06, SEC-01 and TRUST-01 remain mandatory in their relevant workflows.
 
-A button submits a **new user turn** describing an execution goal; it does not itself run privileged GitHub writes. Pure planning code cannot substitute for host execution. A UI renderer can show the latest evidence, the next-step preview and controls; it should not silently schedule background work.
+For implementation, see [Target State Execution +3](TARGET-STATE.md) and [Graph](GRAPH.md).

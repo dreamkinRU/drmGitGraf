@@ -1,22 +1,16 @@
-# drmGitGraf — adaptive execution graph v0.1
+# drmGitGraf execution graph v0.2
 
-`drmGitGraf` is the project name. The **execution graph** is an internal planning model, not a second product named drmExecutionGraph.
+This **drmGitGraf** model distinguishes predicted branches from verified state. It is not a second project named `drmExecutionGraph`.
 
-## Cycle algorithm
+1. Observe actual HEAD, workflow metadata, job logs, sources, manifests, branch rules and tool availability.
+2. Build a dependency DAG for proposed changes. Record explicit paths and unknown prerequisites.
+3. Predict the +1–+4 target states with conditional success/failure/pending/head-changed branches. Never assert a hypothetical result occurred.
+4. Apply **rollup** to independent file-disjoint changes; preserve dependency ordering for dependent changes. Shared files require manual reconciliation and reinspection.
+5. Precompute only safe independent read-only work and offline tests. Do not submit a GitHub mutation on the basis of an anticipated success.
+6. Use conservative affected-package reverse dependencies and mandatory workflow mapping to choose cheap preflight; never silently bypass security/lifecycle/platform checks.
+7. After explicit approval, execute the prepared target patch through a trusted host, run available real tests, re-fetch HEAD, atomically publish with expected SHA and non-force fast-forward if authorized.
+8. Re-read CI, repair only actual errors, invalidate predictions dependent on changed evidence, and report real completion.
 
-1. **Observe** real HEAD, branch, CI, permissions, PR draft/base, and relevant sources via connector tools.
-2. **Classify** evidence in priority order: `head_changed`, `failed`, `pending`, `passed`, `unknown`.
-3. **Choose** exactly one evidence-grounded next action: refresh/reconcile; inspect failure log and repair; independent review; guarded feature work; or diagnostics.
-4. **Act** through host capabilities with appropriate authorization and CAS. Never emit speculative tool results.
-5. **Verify** actual post-action state and update the next-step preview. If verification is absent, mark partial and preserve the unresolved dependency.
-6. For `+2`, repeat steps 1–5 using the **new** observed state; never execute two guesses from a stale plan.
+`dependency_graph.py`, `affected.py`, `preflight.py`, `batch.py`, and `ci_metrics.py` are **pure offline models**. No GitHub writes, automatic task runner or scheduler is implemented here. Model results describe a possible target state, not actual release readiness.
 
-For failure: first obtain the real failing step/log, reproduce or reason from exact source, then make the smallest confirmed fix and verify. For pending: work only on an independent, nonconflicting check. For unknown: diagnose instead of manufacturing success.
-
-## Truthfulness and invariants
-
-- A completed cycle is an **observed** check/action with a verified result, not a time estimate or an attempt count.
-- Two cycles are a target, not a guarantee. Report exactly how many completed and why remaining work is blocked.
-- Host-side cancellation, permissions, external CI, network errors and concurrent HEAD updates override the planned route.
-- The graph cannot decide the "one true path" under all future surprises. It selects a currently defensible path and recalculates.
-- `+1` and `+2` do **not** bypass external approval, CI or branch protection.
+When preflight toolchains are absent, log blockers. No choice of +4 eliminates dependencies or proves code correctness; grouping saves CI starts only when independent preparatory checks actually catch defects before an integrated run.
