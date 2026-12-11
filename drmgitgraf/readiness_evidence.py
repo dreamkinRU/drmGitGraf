@@ -38,14 +38,17 @@ def verify_check(claim, run, job, expected_collector, source_commit, log):
         raise ValueError("unsupported evidence kind")
     return claim
 
-def review_observed(target, captures, expected_collector, source_commit):
+def review_observed(target, captures, expected_collector, source_commit, collector_commit=None):
     """Each capture is claim, independently fetched run, job and log."""
     from .release_readiness import Readiness
     blockers=set(target.blockers)
     accepted=set()
     for claim,run,job,log in captures:
         try:
-            accepted.add(verify_check(claim,run,job,expected_collector,source_commit,log).kind)
+            from .provenance import verify_kind
+            if collector_commit is None or collector_commit.get("sha") != expected_collector:
+                raise ValueError("independent collector commit missing")
+            accepted.add(verify_kind(claim,run,job,log,collector_commit,source_commit).kind)
         except (ValueError,TypeError,KeyError) as exc:
             blockers.add("invalid observed evidence: "+str(exc))
     for kind in ("structural","mutation","benchmark"):

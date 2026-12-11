@@ -117,6 +117,16 @@ class TargetPipelineTests(unittest.TestCase):
         self.assertTrue(all(p.route == 'refresh_head_and_sources' for p in stale.forecasts))
         self.assertEqual(stale.required_ci, WORKFLOWS)
 
+    def test_integrated_advisory_reuse_and_recovery(self):
+        name=WORKFLOWS[0]
+        record=dict(tree="a",workflow_digest="b",source_tree="c",environment_digest="d",status="completed",conclusion="success",check=name)
+        result=self.candidate(reuse_candidates=((name,record,record),))
+        self.assertEqual(result.reusable_checks,(name,))
+        self.assertEqual(result.required_ci,WORKFLOWS)
+        self.assertFalse(result.technical_status.technically_ready)
+        self.assertFalse(result.technical_status.release_authorized)
+        self.assertEqual(self.candidate(head='0'*40).recovery_action,"reconcile_without_force")
+
     def test_readiness_pipeline_preserves_runtime_blocker(self):
         result = self.candidate()
         self.assertIn('IPC runtime evidence incomplete', result.readiness.blockers)

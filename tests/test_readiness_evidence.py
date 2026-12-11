@@ -15,6 +15,7 @@ class ObservedTests(unittest.TestCase):
         for bad in (replace(claim,source_head=h),replace(claim,job_id=3),replace(claim,collector_head=s)):
             with self.assertRaises(ValueError):
                 verify_check(bad,run,job,h,source,log)
-        result=review_observed(SimpleNamespace(blockers=(),ready_for_host_review=True),[(claim,run,job,log)],h,source)
+        result=review_observed(SimpleNamespace(blockers=(),ready_for_host_review=True),[(claim,run,job,log)],h,source,dict(sha=h,tree=dict(sha='d'*40)))
         self.assertIn("IPC runtime evidence incomplete",result.blockers)
         self.assertFalse(result.publishable)
+        self.assertNotIn("structural evidence incomplete",result.blockers)
