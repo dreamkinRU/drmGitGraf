@@ -967,6 +967,13 @@
         "drmgitgraf/evidence_decode.py",
         "drmgitgraf/resolution_evidence.py"
       ]
+    },
+    {
+      "test": "test_performance.PerformanceTests.test_repeated_samples_and_outlier",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/performance.py"
+      ]
     }
   ]
 }

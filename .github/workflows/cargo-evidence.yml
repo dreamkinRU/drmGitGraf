@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 jobs:
   metadata:
     runs-on: ubuntu-latest
@@ -43,3 +44,14 @@ jobs:
           RUSTUP_TOOLCHAIN: '1.90.0'
           WORKSPACE: ${{ matrix.workspace }}
         run: python3 -m drmgitgraf.collect_cargo studio "$WORKSPACE" 9f31b7dfeb7f3226071e128a2d66d6c07613eaef cb7b2e1839fe4da70583a75af17514a66ef3f738
+  verify:
+    needs: metadata
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Independently fetch and verify matrix
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -m drmgitgraf.verify_captured_matrix
