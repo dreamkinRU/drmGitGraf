@@ -23,10 +23,10 @@ class FlowTests(unittest.TestCase):
         self.assertEqual(next_step(self.evidence(('pending', 'failure'))).signal, Signal.FAILED)
 
     def test_depths_are_requests_not_claimed_results(self):
-        for count in (1, 2, 3, 4):
+        for count in range(1, 11):
             self.assertEqual(len(cycle_requests(count)), count)
             self.assertEqual(len(forecast_requests(count)), count)
-        for bad in (0, 5, True, 2.0, '4'):
+        for bad in (-1, 0, 11, True, False, 2.0, 2.5, '4', None):
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 cycle_requests(bad)
             with self.subTest(bad=bad), self.assertRaises(ValueError):
