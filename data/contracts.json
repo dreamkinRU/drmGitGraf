@@ -1012,6 +1012,14 @@
         "drmgitgraf/readiness_evidence.py",
         "drmgitgraf/release_readiness.py"
       ]
+    },
+    {
+      "test": "test_target_pipeline.TargetPipelineTests.test_readiness_pipeline_preserves_runtime_blocker",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/target_pipeline.py",
+        "drmgitgraf/readiness_evidence.py"
+      ]
     }
   ]
 }

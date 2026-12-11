@@ -119,3 +119,9 @@ class TargetPipelineTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+    def test_readiness_pipeline_preserves_runtime_blocker(self):
+        result = self.candidate()
+        self.assertIn('IPC runtime evidence incomplete', result.readiness.blockers)
+        self.assertTrue(set(result.blockers) <= set(result.readiness.blockers))
+        self.assertFalse(result.readiness.publishable)

@@ -25,6 +25,7 @@ class TargetReview:
     contract_candidates: tuple = ()
     ipc: object = None
     forecasts: tuple = ()
+    readiness: object = None
 
 
 def plan_final_target(changes: tuple[Change, ...], edits: tuple[Edit, ...],
@@ -35,7 +36,7 @@ def plan_final_target(changes: tuple[Change, ...], edits: tuple[Edit, ...],
                       sandbox_evidence=None, preparation_script=None,
                       full_metadata=None, contract_rows=(), observed_job=None,
                       ipc_snapshot=None, full_matrix=None, observed_commit=None, observed_jobs=None,
-                      ci_checks=(), forecast_depth=5) -> TargetReview:
+                      ci_checks=(), forecast_depth=5, readiness_captures=(), collector_head=None, readiness_source_commit=None) -> TargetReview:
     """Prepare one patch and conservative checks with explicit missing evidence.
 
     The host must still obtain provenance, authorizations, actual test results,
@@ -103,7 +104,14 @@ def plan_final_target(changes: tuple[Change, ...], edits: tuple[Edit, ...],
     previews = tuple(replace(item, conditions=item.conditions + tuple(sorted(set(blockers))))
                      for item in previews)
     ci = WORKFLOWS
-    return TargetReview(graph, checks, patch, preflight, ci,
+    result = TargetReview(graph, checks, patch, preflight, ci,
                         tuple(sorted(set(blockers))), not blockers and patch.ready_for_host_review,
                         modeled_edges=modeled_edges, inventory=inventory, resolution=resolution,
                         contract_candidates=candidates, ipc=ipc, forecasts=previews)
+
+    from .readiness_evidence import review_observed
+    if readiness_source_commit is None or readiness_source_commit.get('sha') != observed_head or readiness_source_commit.get('tree', {}).get('sha') != snapshot.get('tree_sha'):
+        readiness_captures = ()
+        readiness_source_commit = {}
+    readiness = review_observed(result, readiness_captures, collector_head, readiness_source_commit)
+    return replace(result, readiness=readiness)
