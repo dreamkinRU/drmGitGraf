@@ -1,0 +1,30 @@
+name: Isolated Cargo evidence
+on:
+  push:
+    branches: [test/target-state-plus4-20261211]
+    paths: ['.github/workflows/cargo-evidence.yml', 'drmgitgraf/collect_cargo.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  metadata:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        workspace: ['', 'apps/desktop/src-tauri', 'tools/llama-native', 'tools/sandbox-compat']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: dreamkinRU/drmLLMstudio
+          ref: 9f31b7dfeb7f3226071e128a2d66d6c07613eaef
+          path: studio
+          persist-credentials: false
+      - name: Collect locked metadata
+        env:
+          WORKSPACE: ${{ matrix.workspace }}
+        run: python3 -m drmgitgraf.collect_cargo studio "$WORKSPACE" 9f31b7dfeb7f3226071e128a2d66d6c07613eaef cb7b2e1839fe4da70583a75af17514a66ef3f738
