@@ -909,6 +909,13 @@
         "drmgitgraf/dependency_graph.py",
         "drmgitgraf/test_intelligence.py"
       ]
+    },
+    {
+      "test": "test_matrix_evidence.MatrixTests.test_matrix_requires_independent_tree_and_all_roots",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/resolution_evidence.py"
+      ]
     }
   ]
 }

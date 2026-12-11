@@ -33,7 +33,7 @@ def plan_final_target(changes: tuple[Change, ...], edits: tuple[Edit, ...],
                       metadata_summaries: tuple[dict, ...] = (),
                       sandbox_evidence=None, preparation_script=None,
                       full_metadata=None, contract_rows=(), observed_job=None,
-                      ipc_snapshot=None) -> TargetReview:
+                      ipc_snapshot=None, full_matrix=None, observed_commit=None, observed_jobs=None) -> TargetReview:
     """Prepare one patch and conservative checks with explicit missing evidence.
 
     The host must still obtain provenance, authorizations, actual test results,
@@ -51,7 +51,7 @@ def plan_final_target(changes: tuple[Change, ...], edits: tuple[Edit, ...],
     paths = tuple(sorted({p for change in changes for p in change.paths}))
     preflight = plan_preflight(paths, available_tools)
     checks = tuple(compare_metadata(graph, summary) for summary in metadata_summaries)
-    from .resolution_evidence import verify_full_metadata
+    from .resolution_evidence import verify_full_metadata, verify_matrix
     from .cross_language import inspect_ipc
     from .contract_registry import affected_contracts
     blockers = list(inventory.blockers) + list(patch.blockers) + list(preflight.blocked) + list(graph.unresolved)
@@ -64,6 +64,16 @@ def plan_final_target(changes: tuple[Change, ...], edits: tuple[Edit, ...],
                         snapshot.get('tree_sha'), observed_job)
         except (ValueError, KeyError, TypeError) as exc:
             blockers.append(f'Cargo resolver provenance invalid: {exc}')
+    if full_matrix is not None:
+        try:
+            resolution = verify_matrix(full_matrix, observed_head, observed_commit, observed_jobs)
+            if snapshot.get('tree_sha') != observed_commit['tree']['sha']:
+                raise ValueError('snapshot tree mismatch')
+        except (ValueError, KeyError, TypeError) as exc:
+            resolution = None
+            blockers.append(f'Cargo matrix invalid: {exc}')
+    else:
+        blockers.append('complete independently attested Cargo matrix absent')
     ipc = None
     if ipc_snapshot is not None:
         try:

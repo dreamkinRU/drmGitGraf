@@ -81,3 +81,26 @@ def verify_full_metadata(evidence, expected_head, expected_tree_sha, observed_jo
     resolution = parse_resolution(payload)
     return VerifiedResolution(expected_head, expected_tree_sha, workspace,
                               run_id, job_id, digest, resolution)
+
+
+def verify_matrix(evidence, expected_head, observed_commit, observed_jobs):
+    """Host must independently fetch Git Data commit and job attestations."""
+    if type(observed_commit) is not dict or observed_commit.get("sha") != expected_head:
+        raise ValueError("independent Git commit required")
+    tree = observed_commit.get("tree")
+    if type(tree) is not dict or type(tree.get("sha")) is not str or not _SHA.fullmatch(tree["sha"]):
+        raise ValueError("independent Git tree required")
+    if type(evidence) not in (tuple, list) or type(observed_jobs) is not dict:
+        raise ValueError("resolver matrix and independent jobs required")
+    verified = {}
+    for item in evidence:
+        if type(item) is not dict or type(item.get("job_id")) is not int:
+            raise ValueError("invalid matrix entry")
+        result = verify_full_metadata(item, expected_head, tree["sha"],
+                                      observed_jobs.get(item["job_id"]))
+        if result.workspace in verified:
+            raise ValueError("duplicate resolver workspace")
+        verified[result.workspace] = result
+    if set(verified) != set(_ROOTS):
+        raise ValueError("incomplete resolver workspace matrix")
+    return tuple(verified[root] for root in _ROOTS)
