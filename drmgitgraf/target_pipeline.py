@@ -26,6 +26,7 @@ class TargetReview:
     ipc: object = None
     forecasts: tuple = ()
     readiness: object = None
+    technical_status: object = None
 
 
 def plan_final_target(changes: tuple[Change, ...], edits: tuple[Edit, ...],
@@ -114,4 +115,5 @@ def plan_final_target(changes: tuple[Change, ...], edits: tuple[Edit, ...],
         readiness_captures = ()
         readiness_source_commit = {}
     readiness = review_observed(result, readiness_captures, collector_head, readiness_source_commit)
-    return replace(result, readiness=readiness)
+    from .technical_readiness import assess
+    return replace(result, readiness=readiness, technical_status=assess(readiness))
