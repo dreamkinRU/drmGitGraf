@@ -1,0 +1,71 @@
+name: Isolated Studio WebView IPC probe
+on:
+  push:
+    branches: [test/target-state-plus4-20261211]
+    paths: ['harness/**', '.github/workflows/ipc-runtime.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  runtime:
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: dreamkinRU/drmLLMstudio
+          ref: 9f31b7dfeb7f3226071e128a2d66d6c07613eaef
+          path: studio
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: studio/.github/ci/node-version
+      - name: Verify source and instrument isolated frontend
+        shell: pwsh
+        run: |
+          if ((git -C studio rev-parse HEAD) -ne '9f31b7dfeb7f3226071e128a2d66d6c07613eaef') { throw 'source mismatch' }
+          if ((git -C studio rev-parse 'HEAD^{tree}') -ne 'cb7b2e1839fe4da70583a75af17514a66ef3f738') { throw 'tree mismatch' }
+          Copy-Item harness/ipc-probe.tsx studio/apps/desktop/src/main.tsx -Force
+          $cap = 'studio/apps/desktop/src-tauri/capabilities/diagnostics.json'
+          $json = Get-Content $cap -Raw | ConvertFrom-Json
+          $json.permissions += 'core:window:allow-set-title'
+          $json | ConvertTo-Json -Depth 20 | Set-Content $cap -Encoding utf8
+          git -C studio diff --stat
+      - name: Build frontend
+        working-directory: studio/apps/desktop
+        shell: bash
+        run: |
+          npm ci
+          npm run build
+          python scripts/make_icon.py
+      - name: Build actual native host
+        working-directory: studio/apps/desktop/src-tauri
+        shell: bash
+        run: |
+          rustup toolchain install 1.100.1 --profile minimal
+          cargo +1.100.1 build --release --locked
+      - name: Observe actual WebView result
+        shell: pwsh
+        run: |
+          $env:APPDATA = Join-Path $env:RUNNER_TEMP 'ipc-probe-data'
+          New-Item -ItemType Directory -Force $env:APPDATA | Out-Null
+          $p = Start-Process 'studio/apps/desktop/src-tauri/target/release/drmLLMstudio.exe' -PassThru
+          try {
+            $deadline = (Get-Date).AddSeconds(90)
+            do {
+              Start-Sleep -Seconds 1
+              $p.Refresh()
+              if ($p.HasExited) { throw 'Host exited before probe result' }
+              if ($p.MainWindowTitle -eq 'DRM_IPC_PROBE_FAIL') { throw 'IPC assertion failed' }
+              if ($p.MainWindowTitle -eq 'DRM_IPC_PROBE_PASS') {
+                Write-Host 'IPC_WEBVIEW_PROBE_PASS status hardware history-errors; cancellation and history-success unverified'
+                exit 0
+              }
+            } while ((Get-Date) -lt $deadline)
+            throw 'IPC probe timed out'
+          } finally {
+            if (!$p.HasExited) { Stop-Process -Id $p.Id -Force }
+          }
