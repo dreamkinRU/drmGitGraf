@@ -24,6 +24,7 @@ class TargetReview:
     resolution: object = None
     contract_candidates: tuple = ()
     ipc: object = None
+    forecasts: tuple = ()
 
 
 def plan_final_target(changes: tuple[Change, ...], edits: tuple[Edit, ...],
@@ -33,7 +34,8 @@ def plan_final_target(changes: tuple[Change, ...], edits: tuple[Edit, ...],
                       metadata_summaries: tuple[dict, ...] = (),
                       sandbox_evidence=None, preparation_script=None,
                       full_metadata=None, contract_rows=(), observed_job=None,
-                      ipc_snapshot=None, full_matrix=None, observed_commit=None, observed_jobs=None) -> TargetReview:
+                      ipc_snapshot=None, full_matrix=None, observed_commit=None, observed_jobs=None,
+                      ci_checks=(), forecast_depth=5) -> TargetReview:
     """Prepare one patch and conservative checks with explicit missing evidence.
 
     The host must still obtain provenance, authorizations, actual test results,
@@ -81,6 +83,8 @@ def plan_final_target(changes: tuple[Change, ...], edits: tuple[Edit, ...],
             blockers.extend(ipc.blockers)
         except (ValueError, KeyError, TypeError) as exc:
             blockers.append(f'Rust/Tauri/TypeScript source provenance invalid: {exc}')
+    else:
+        blockers.append('IPC snapshot absent; typed IPC evidence required')
     candidates = affected_contracts(contract_rows, paths)
     blockers.extend(f'metadata mismatch in {m.workspace}: {problem}' for m in checks for problem in m.discrepancies)
     observed = {m.workspace for m in checks if m.partial_verified}
@@ -92,8 +96,14 @@ def plan_final_target(changes: tuple[Change, ...], edits: tuple[Edit, ...],
     if graph.source_sha != observed_head:
         blockers.append('dependency snapshot HEAD mismatch')
     # Impact estimates are advisory; partial metadata cannot waive mandatory CI.
+    from .flow import Evidence
+    from .forecast import forecast
+    previews = forecast(Evidence(expected_head, observed_head, tuple(ci_checks)), changes, forecast_depth)
+    from dataclasses import replace
+    previews = tuple(replace(item, conditions=item.conditions + tuple(sorted(set(blockers))))
+                     for item in previews)
     ci = WORKFLOWS
     return TargetReview(graph, checks, patch, preflight, ci,
                         tuple(sorted(set(blockers))), not blockers and patch.ready_for_host_review,
                         modeled_edges=modeled_edges, inventory=inventory, resolution=resolution,
-                        contract_candidates=candidates, ipc=ipc)
+                        contract_candidates=candidates, ipc=ipc, forecasts=previews)

@@ -951,6 +951,14 @@
         "drmgitgraf/flow.py",
         "drmgitgraf/dependency_graph.py"
       ]
+    },
+    {
+      "test": "test_target_pipeline.TargetPipelineTests.test_forecast_integration_preserves_blockers",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/target_pipeline.py",
+        "drmgitgraf/forecast.py"
+      ]
     }
   ]
 }

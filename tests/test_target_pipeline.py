@@ -106,6 +106,16 @@ class TargetPipelineTests(unittest.TestCase):
         self.assertFalse(result.publishable)
         self.assertTrue(any('runtime checks absent' in b for b in result.blockers))
 
+    def test_forecast_integration_preserves_blockers(self):
+        result = self.candidate()
+        self.assertEqual(len(result.forecasts), 5)
+        self.assertIn('IPC snapshot absent; typed IPC evidence required', result.blockers)
+        for preview in result.forecasts:
+            self.assertFalse(preview.publication_allowed)
+            self.assertTrue(set(result.blockers) <= set(preview.conditions))
+        stale = self.candidate(head='0'*40)
+        self.assertTrue(all(p.route == 'refresh_head_and_sources' for p in stale.forecasts))
+        self.assertEqual(stale.required_ci, WORKFLOWS)
 
 if __name__ == '__main__':
     unittest.main()
