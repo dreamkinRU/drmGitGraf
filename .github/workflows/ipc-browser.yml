@@ -1,0 +1,80 @@
+name: Isolated Studio Chromium browser evidence
+on:
+  push:
+    branches: [test/target-state-plus4-20261211]
+    paths: ['.github/workflows/ipc-browser.yml', 'harness/browser/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout collector
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Checkout pinned Studio (read-only source)
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: dreamkinRU/drmLLMstudio
+          ref: 9f31b7dfeb7f3226071e128a2d66d6c07613eaef
+          path: studio
+          persist-credentials: false
+      - name: Verify immutable source and fixture inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C studio rev-parse HEAD)" = "9f31b7dfeb7f3226071e128a2d66d6c07613eaef"
+          test "$(git -C studio rev-parse 'HEAD^{tree}')" = "cb7b2e1839fe4da70583a75af17514a66ef3f738"
+          test -f studio/packages/visual/tests/desktop-browser.py
+          test -f studio/packages/visual/tests/render-monitor-browser.py
+          test -f studio/packages/visual/plugins/drmrender/tsconfig.json
+          python3 harness/browser/probe.py check-source
+      - name: Set up Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version-file: studio/.github/ci/node-version
+      - name: Build pinned desktop frontend
+        working-directory: studio/apps/desktop
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm ci
+          npm run build
+      - name: Build original drmRender plugin
+        working-directory: studio/packages/visual/plugins/drmrender
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --no-package-lock --ignore-scripts --no-audit --no-fund
+          npm run build
+          test -f dist/index.js
+      - name: Install Chromium and Python Playwright
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y chromium
+          python3 -m pip install --break-system-packages playwright==1.56.0
+          python3 -c 'from playwright.sync_api import sync_playwright; print("PLAYWRIGHT_PYTHON_READY")'
+          chromium --version
+      - name: Execute original Studio Chromium fixtures
+        shell: bash
+        env:
+          CHROMIUM_PATH: /usr/bin/chromium
+          DRM_VISUAL_EVIDENCE: ${{ github.workspace }}/browser-evidence/screenshots
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set -euo pipefail
+          mkdir -p browser-evidence/screenshots
+          python3 harness/browser/probe.py run | tee browser-evidence/browser-probe.log
+      - name: Upload browser evidence (including failures)
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: isolated-studio-chromium-evidence
+          path: browser-evidence/
+          if-no-files-found: warn
+          retention-days: 14
