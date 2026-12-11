@@ -1,18 +1,20 @@
-"""Pure preflight recipe; no subprocess or GitHub network access."""
+"""Pure preflight planner. Commands are only proposed, never executed here."""
 from dataclasses import dataclass
 from .dependency_graph import clean_path
 
 WORKFLOWS = ('Core', 'Desktop', 'Native', 'Vulkan', 'Browser', 'Telemetry', 'Smoke')
+# These are separate Rust workspace roots in drmLLMstudio, confirmed from Cargo.toml.
+RUST_WORKSPACES = ('.', 'apps/desktop/src-tauri', 'tools/llama-native', 'tools/sandbox-compat')
 
 
 def required_workflows(paths: tuple[str, ...]) -> tuple[str, ...]:
-    """Conservative impact mapping, NOT GitHub trigger emulation."""
+    """Conservative impact mapping, not a workflow-trigger emulator."""
     required: set[str] = set()
     for raw in paths:
         path = clean_path(raw)
         if path == 'README.md' or path.startswith('docs/'):
             continue
-        if path == 'Cargo.toml' or path == 'Cargo.lock' or path.startswith('.github/ci/'):
+        if path in ('Cargo.toml', 'Cargo.lock') or path.startswith('.github/ci/'):
             required.update(WORKFLOWS)
         elif path.startswith('crates/'):
             required.update(('Core', 'Desktop', 'Telemetry', 'Smoke'))
@@ -36,7 +38,7 @@ def required_workflows(paths: tuple[str, ...]) -> tuple[str, ...]:
         elif path.startswith('.github/workflows/'):
             required.update(WORKFLOWS)
         else:
-            required.update(WORKFLOWS)  # unknown means fail open coverage, not skip
+            required.update(WORKFLOWS)  # unknown means fail-closed
     return tuple(x for x in WORKFLOWS if x in required)
 
 
@@ -55,38 +57,59 @@ class Preflight:
     notes: tuple[str, ...]
 
 
-def plan_preflight(paths: tuple[str, ...], tools: frozenset[str]) -> Preflight:
-    """Return argv, not shell; caller must explicitly approve/execute.
+def rust_workspaces(paths: tuple[str, ...]) -> tuple[str, ...]:
+    result: set[str] = set()
+    for path in paths:
+        clean_path(path)
+        if path.startswith('tools/llama-native/'):
+            if path.endswith(('.rs', 'Cargo.toml', 'Cargo.lock')):
+                result.add('tools/llama-native')
+        elif path.startswith('tools/sandbox-compat/'):
+            if path.endswith(('.rs', 'Cargo.toml', 'Cargo.lock')):
+                result.add('tools/sandbox-compat')
+        elif path.startswith('apps/desktop/src-tauri/'):
+            if path.endswith(('.rs', 'Cargo.toml', 'Cargo.lock')):
+                result.add('apps/desktop/src-tauri')
+        elif path.startswith('crates/') or path in ('Cargo.toml', 'Cargo.lock'):
+            if path.endswith(('.rs', 'Cargo.toml', 'Cargo.lock')):
+                result.add('.')
+        elif path.endswith('.rs') or path.endswith(('Cargo.toml', 'Cargo.lock')):
+            # Unrecognized crate mapping: no guessed cwd.
+            raise ValueError(f'unknown Rust workspace for {path}')
+    return tuple(w for w in RUST_WORKSPACES if w in result)
 
-    Offline preflight does not certify Windows native, Vulkan, or full CI.
-    """
+
+def plan_preflight(paths: tuple[str, ...], tools: frozenset[str]) -> Preflight:
     paths = tuple(clean_path(p) for p in paths)
     required = required_workflows(paths)
-    commands = []
-    blocked = []
+    commands: list[Command] = []
+    blocked: list[str] = []
     notes = ['A passing preflight never replaces mandatory platform CI.']
-    has_rust = any(p.endswith('.rs') or p.endswith('Cargo.toml') or p.endswith('Cargo.lock') for p in paths)
-    has_py = any(p.endswith('.py') for p in paths)
-    has_desktop = any(p.startswith('apps/desktop/') for p in paths)
-    if has_rust:
-        if 'cargo' in tools:
-            commands.extend([
-                Command('.', ('cargo', 'fmt', '--all', '--', '--check'), 'format-first'),
-                Command('.', ('cargo', 'metadata', '--locked', '--format-version', '1', '--no-deps'), 'lock-metadata'),
-            ])
-            if any(p.startswith('crates/') or p in ('Cargo.toml', 'Cargo.lock') for p in paths):
-                commands.append(Command('.', ('cargo', 'check', '--workspace', '--all-targets', '--locked'), 'workspace-typecheck'))
-        else:
+    try:
+        workspaces = rust_workspaces(paths)
+    except ValueError as exc:
+        workspaces = ()
+        blocked.append(str(exc))
+    if workspaces:
+        if 'cargo' not in tools:
             blocked.append('cargo missing: Rust checks not executed')
-    if has_py:
+        else:
+            for workspace in workspaces:
+                commands.extend((
+                    Command(workspace, ('cargo', 'fmt', '--all', '--', '--check'), 'format-first'),
+                    Command(workspace, ('cargo', 'metadata', '--locked', '--format-version', '1', '--no-deps'), 'lock-metadata'),
+                    Command(workspace, ('cargo', 'check', '--workspace', '--all-targets', '--locked'), 'workspace-typecheck'),
+                ))
+            notes.append('Cargo toolchain versions and platform targets must be verified by the authorized host.')
+    if any(p.endswith('.py') for p in paths):
         if 'python' in tools:
             commands.append(Command('.', ('python', '-m', 'unittest', 'discover', '-s', 'tools/engineering', '-p', 'test_*.py'), 'engineering-tests'))
         else:
             blocked.append('python missing: engineering tests not executed')
-    if has_desktop:
+    if any(p.startswith('apps/desktop/') for p in paths):
         if 'npm' in tools:
             commands.append(Command('apps/desktop', ('npm', 'run', 'build'), 'frontend-build'))
-            notes.append('Frontend dependencies must be installed with npm ci before build; no implicit install.')
+            notes.append('npm ci is required when dependencies are absent; no implicit install.')
         else:
             blocked.append('npm missing: frontend build not executed')
     if not commands and not blocked:

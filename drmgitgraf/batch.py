@@ -1,4 +1,4 @@
-"""Plan the +3 target state without executing or publishing it."""
+"""Plan the +1..+4 target state without executing or publishing it."""
 from dataclasses import dataclass
 from .dependency_graph import Change, Rollup, plan_rollup
 from .preflight import Preflight, plan_preflight
@@ -23,5 +23,4 @@ def target_state(changes: tuple[Change, ...], available_tools: frozenset[str]) -
         issues.append('unknown prerequisites need observed evidence')
     issues.extend(preflight.blocked)
     issues.append('host must verify resulting patch, tests, HEAD and publication authorization')
-    # Deliberately never grants write authority: this pure plan only proposes.
     return TargetState(plan, preflight, False, tuple(issues))

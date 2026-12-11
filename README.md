@@ -1,16 +1,21 @@
-# drmGitGraf
+# drmGitGraf — isolated +4 test branch
 
-Independent experimental home for **drmSmartBtn** and the **Target State Execution** model for conservative rollup planning and cheap preflight.
+Independent experimental home for `drmSmartBtn` and Target State Execution. The model **does not execute GitHub writes, CI, or shell commands**. GitHub publication and approval are host responsibilities.
 
-The project contains offline planning/diagnostics and tests. **It is not a deployed ChatGPT component, autonomous GitHub publisher, CI replacement or GitHub Projects board.** Actions and writes require an authorized host to verify GitHub results and enforce permissions.
+Current experimental scope: P0/P1 safety repairs, four forecast depths, parent/child path conflicts, separate Rust workspaces, nested-package fallback, cancelled CI diagnosis, stress tests at 10/100/1000 changes, and hypothetical CI cost comparison.
 
-- [Always-visible step 0, detailed +1–+4 previews and separate confirmation](docs/SMART-BUTTON.md)
-- [Execution graph / conditional results](docs/GRAPH.md)
-- [Target State Execution +3, stage design and safe limits](docs/TARGET-STATE.md)
-- [Real seven-workflow CI baseline and stage 1–2 report](reports/cycles-001-002.md)
-- Model: `drmgitgraf/dependency_graph.py`, `affected.py`, `batch.py`, `preflight.py`, `ci_metrics.py`
-- Regression tests: `python3 -m unittest discover -s tests -v`
+- [Always-visible step 0 and +1–+4 button contract](docs/SMART-BUTTON.md)
+- [Conditional graph and safe target-state planning](docs/GRAPH.md)
+- [Detailed next-step forecast](docs/NEXT-FORECASTS.md)
+- [Base +3 target-state design](docs/TARGET-STATE.md)
+- [P0/P1 repair evidence](reports/cycles-003-004.md)
+- [Stress, measured local planning, synthetic CI comparison](reports/cycles-005-006.md)
 
-Source review: [drmLLMstudio PR #155](https://github.com/dreamkinRU/drmLLMstudio/pull/155) is a draft with preliminary Python lease/CAS coordination code, **not the smart-button UI**. Pending publisher fencing is unresolved; never equate a lease with publication authority. No PR #155 code was copied here.
+Commands:
 
-All changes in this repository are independent. `drmLLMstudio` main, PR #154 and PR #155 must remain unchanged.
+```sh
+python -m unittest discover -s tests -v
+python -m benchmarks.run_experiment
+```
+
+The GitHub workflow runs only Python offline model regressions. The CI-comparison estimates do not establish an observed build acceleration. No `drmLLMstudio` branch or PR should be changed by this experiment.

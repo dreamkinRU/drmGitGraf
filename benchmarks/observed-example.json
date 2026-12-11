@@ -1,0 +1,200 @@
+{
+  "kind": "OFFLINE_SYNTHETIC_NOT_REAL_CI",
+  "python": "3.13.5",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "graph_benchmarks": [
+    {
+      "size": 10,
+      "median_ms": 0.04,
+      "min_ms": 0.034,
+      "max_ms": 0.067,
+      "waves": 2,
+      "conflicts": 0
+    },
+    {
+      "size": 100,
+      "median_ms": 0.294,
+      "min_ms": 0.285,
+      "max_ms": 0.343,
+      "waves": 3,
+      "conflicts": 5
+    },
+    {
+      "size": 1000,
+      "median_ms": 3.785,
+      "min_ms": 3.684,
+      "max_ms": 4.25,
+      "waves": 3,
+      "conflicts": 58
+    }
+  ],
+  "planning_strategy_benchmarks": [
+    {
+      "size": 10,
+      "sequential_incremental_ms": 0.191,
+      "one_final_rollup_ms": 0.03,
+      "speedup": 6.37,
+      "same_final_graph": true,
+      "scope": "python DAG re-planning only, no source changes or CI"
+    },
+    {
+      "size": 100,
+      "sequential_incremental_ms": 14.886,
+      "one_final_rollup_ms": 0.274,
+      "speedup": 54.33,
+      "same_final_graph": true,
+      "scope": "python DAG re-planning only, no source changes or CI"
+    },
+    {
+      "size": 1000,
+      "sequential_incremental_ms": 1817.024,
+      "one_final_rollup_ms": 3.302,
+      "speedup": 550.27,
+      "same_final_graph": true,
+      "scope": "python DAG re-planning only, no source changes or CI"
+    }
+  ],
+  "assumptions": {
+    "full_ci_seconds": 176,
+    "source": "drmLLMstudio Desktop run 48822976933: total GitHub elapsed, single historical run",
+    "preflight_seconds_per_change": 2,
+    "fix_seconds_per_defect": 10,
+    "prediction_miss_cost_seconds": 3,
+    "full_ci": "NOT RUN; only virtual scenario accounting",
+    "late_failure_detection": "all discovered in one CI by default (optimistic); pessimistic rounds separately modeled"
+  },
+  "comparisons": [
+    {
+      "scenario": "four clean changes",
+      "changes": 4,
+      "late_detection_rounds": 1,
+      "sequential": {
+        "mode": "sequential",
+        "preflights": 4,
+        "full_ci_runs": 4,
+        "repairs": 0,
+        "prediction_misses": 0,
+        "modeled_seconds": 712.0
+      },
+      "rollup": {
+        "mode": "rollup",
+        "preflights": 4,
+        "full_ci_runs": 1,
+        "repairs": 0,
+        "prediction_misses": 0,
+        "modeled_seconds": 184.0
+      },
+      "modeled_saved_seconds": 528.0
+    },
+    {
+      "scenario": "two early errors",
+      "changes": 4,
+      "late_detection_rounds": 1,
+      "sequential": {
+        "mode": "sequential",
+        "preflights": 4,
+        "full_ci_runs": 4,
+        "repairs": 2,
+        "prediction_misses": 0,
+        "modeled_seconds": 732.0
+      },
+      "rollup": {
+        "mode": "rollup",
+        "preflights": 4,
+        "full_ci_runs": 1,
+        "repairs": 2,
+        "prediction_misses": 2,
+        "modeled_seconds": 210.0
+      },
+      "modeled_saved_seconds": 522.0
+    },
+    {
+      "scenario": "one late error",
+      "changes": 4,
+      "late_detection_rounds": 1,
+      "sequential": {
+        "mode": "sequential",
+        "preflights": 4,
+        "full_ci_runs": 5,
+        "repairs": 1,
+        "prediction_misses": 0,
+        "modeled_seconds": 898.0
+      },
+      "rollup": {
+        "mode": "rollup",
+        "preflights": 4,
+        "full_ci_runs": 2,
+        "repairs": 1,
+        "prediction_misses": 1,
+        "modeled_seconds": 373.0
+      },
+      "modeled_saved_seconds": 525.0
+    },
+    {
+      "scenario": "two late errors, optimistic",
+      "changes": 4,
+      "late_detection_rounds": 1,
+      "sequential": {
+        "mode": "sequential",
+        "preflights": 4,
+        "full_ci_runs": 6,
+        "repairs": 2,
+        "prediction_misses": 0,
+        "modeled_seconds": 1084.0
+      },
+      "rollup": {
+        "mode": "rollup",
+        "preflights": 4,
+        "full_ci_runs": 2,
+        "repairs": 2,
+        "prediction_misses": 2,
+        "modeled_seconds": 386.0
+      },
+      "modeled_saved_seconds": 698.0
+    },
+    {
+      "scenario": "two late errors, pessimistic",
+      "changes": 4,
+      "late_detection_rounds": 2,
+      "sequential": {
+        "mode": "sequential",
+        "preflights": 4,
+        "full_ci_runs": 6,
+        "repairs": 2,
+        "prediction_misses": 0,
+        "modeled_seconds": 1084.0
+      },
+      "rollup": {
+        "mode": "rollup",
+        "preflights": 4,
+        "full_ci_runs": 3,
+        "repairs": 2,
+        "prediction_misses": 2,
+        "modeled_seconds": 562.0
+      },
+      "modeled_saved_seconds": 522.0
+    },
+    {
+      "scenario": "four late errors, pessimistic",
+      "changes": 4,
+      "late_detection_rounds": 4,
+      "sequential": {
+        "mode": "sequential",
+        "preflights": 4,
+        "full_ci_runs": 8,
+        "repairs": 4,
+        "prediction_misses": 0,
+        "modeled_seconds": 1456.0
+      },
+      "rollup": {
+        "mode": "rollup",
+        "preflights": 4,
+        "full_ci_runs": 5,
+        "repairs": 4,
+        "prediction_misses": 4,
+        "modeled_seconds": 940.0
+      },
+      "modeled_saved_seconds": 516.0
+    }
+  ]
+}
