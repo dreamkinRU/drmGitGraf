@@ -1,0 +1,15 @@
+name: Repeated model benchmark
+on:
+  push:
+    branches: [test/target-state-plus4-20261211]
+    paths: ['benchmarks/repeat_model.py', '.github/workflows/repeated-model.yml']
+permissions:
+  contents: read
+jobs:
+  repeat:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m benchmarks.repeat_model

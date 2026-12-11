@@ -974,6 +974,22 @@
       "sources": [
         "drmgitgraf/performance.py"
       ]
+    },
+    {
+      "test": "test_typed_ipc.TypedTests.test_signature_differential",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/typed_ipc.py",
+        "drmgitgraf/release_readiness.py"
+      ]
+    },
+    {
+      "test": "test_typed_ipc.TypedTests.test_release_gate_never_authorizes",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/typed_ipc.py",
+        "drmgitgraf/release_readiness.py"
+      ]
     }
   ]
 }
