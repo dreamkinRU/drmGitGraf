@@ -26,3 +26,18 @@ class RefreshTests(unittest.TestCase):
         from drmgitgraf.snapshot_refresh import model_prepared_manifest
         with self.assertRaises(ValueError):
             model_prepared_manifest(observed_upstream(), 'tampered')
+
+    def test_modeled_edge_is_not_resolver_evidence(self):
+        import json
+        from pathlib import Path
+        from test_upstream_and_metadata import observed_upstream
+        from drmgitgraf.snapshot_refresh import refresh_with_prepared_sandbox
+        data = Path(__file__).resolve().parents[1] / 'data'
+        snapshot = json.loads((data / 'observed-cargo-manifests.json').read_text())
+        script = (data / 'observed-native-fixture.txt').read_text(encoding='utf-8')
+        graph, modeled = refresh_with_prepared_sandbox(snapshot, snapshot['source_sha'], observed_upstream(), script)
+        self.assertEqual(len(modeled), 1)
+        self.assertEqual(modeled[0].target, 'crates/drm-llm')
+        self.assertIn(modeled[0], graph.edges)
+        self.assertTrue(graph.unresolved)
+        self.assertTrue(graph.affected(('crates/drm-llm/src/lib.rs',)).conservative)

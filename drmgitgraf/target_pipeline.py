@@ -2,7 +2,7 @@
 from dataclasses import dataclass
 from .dependency_graph import Change
 from .manifest_graph import build_graph, CargoGraph
-from .snapshot_refresh import refresh_graph
+from .snapshot_refresh import refresh_graph, refresh_with_prepared_sandbox
 from .metadata_compare import MetadataComparison, compare_metadata
 from .patch_plan import Edit, PatchCandidate, plan_patch
 from .preflight import Preflight, WORKFLOWS, plan_preflight
@@ -18,13 +18,15 @@ class TargetReview:
     blockers: tuple[str, ...]
     ready_for_host_review: bool
     publishable: bool = False
+    modeled_edges: tuple = ()
 
 
 def plan_final_target(changes: tuple[Change, ...], edits: tuple[Edit, ...],
                       observed_blobs: dict[str, str], expected_head: str,
                       observed_head: str, baseline_paths: tuple[str, ...],
                       snapshot: dict, available_tools: frozenset[str],
-                      metadata_summaries: tuple[dict, ...] = ()) -> TargetReview:
+                      metadata_summaries: tuple[dict, ...] = (),
+                      sandbox_evidence=None, preparation_script=None) -> TargetReview:
     """Prepare one patch and conservative checks with explicit missing evidence.
 
     The host must still obtain provenance, authorizations, actual test results,
@@ -33,6 +35,9 @@ def plan_final_target(changes: tuple[Change, ...], edits: tuple[Edit, ...],
     # Preserve diagnostic review for stale snapshots, never authorize them.
     graph = (refresh_graph(snapshot, observed_head)
              if snapshot.get('source_sha') == observed_head else build_graph(snapshot))
+    modeled_edges = ()
+    if sandbox_evidence is not None:
+        graph, modeled_edges = refresh_with_prepared_sandbox(snapshot, observed_head, sandbox_evidence, preparation_script)
     patch = plan_patch(changes, edits, observed_blobs, expected_head,
                        observed_head, baseline_paths)
     paths = tuple(sorted({p for change in changes for p in change.paths}))
@@ -51,4 +56,5 @@ def plan_final_target(changes: tuple[Change, ...], edits: tuple[Edit, ...],
     # Impact estimates are advisory; partial metadata cannot waive mandatory CI.
     ci = WORKFLOWS
     return TargetReview(graph, checks, patch, preflight, ci,
-                        tuple(sorted(set(blockers))), not blockers and patch.ready_for_host_review)
+                        tuple(sorted(set(blockers))), not blockers and patch.ready_for_host_review,
+                        modeled_edges=modeled_edges)
