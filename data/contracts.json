@@ -1020,6 +1020,30 @@
         "drmgitgraf/target_pipeline.py",
         "drmgitgraf/readiness_evidence.py"
       ]
+    },
+    {
+      "test": "test_next_engines.NextEnginesTests.test_technical_status",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/technical_readiness.py",
+        "tests/test_next_engines.py"
+      ]
+    },
+    {
+      "test": "test_next_engines.NextEnginesTests.test_recovery",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/recovery.py",
+        "tests/test_next_engines.py"
+      ]
+    },
+    {
+      "test": "test_next_engines.NextEnginesTests.test_reuse",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/ci_reuse.py",
+        "tests/test_next_engines.py"
+      ]
     }
   ]
 }
