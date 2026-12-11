@@ -2,7 +2,7 @@ name: Studio IPC structural evidence
 on:
   push:
     branches: [test/target-state-plus4-20261211]
-    paths: ['drmgitgraf/structural_ipc.py', '.github/workflows/ipc-structural.yml', 'drmgitgraf/readiness_evidence.py', 'drmgitgraf/target_pipeline.py']
+    paths: ['drmgitgraf/**', 'tests/**', 'data/contracts.json', 'benchmarks/**', '.github/workflows/**']
 permissions:
   contents: read
 jobs:

@@ -2,7 +2,7 @@ name: Repeated model benchmark
 on:
   push:
     branches: [test/target-state-plus4-20261211]
-    paths: ['benchmarks/repeat_model.py', '.github/workflows/repeated-model.yml', 'drmgitgraf/readiness_evidence.py', 'drmgitgraf/target_pipeline.py']
+    paths: ['drmgitgraf/**', 'tests/**', 'data/contracts.json', 'benchmarks/**', '.github/workflows/**']
 permissions:
   contents: read
 jobs:

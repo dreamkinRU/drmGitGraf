@@ -2,7 +2,7 @@ name: Isolated Cargo evidence
 on:
   push:
     branches: [test/target-state-plus4-20261211]
-    paths: ['.github/workflows/cargo-evidence.yml', 'drmgitgraf/collect_cargo.py', 'drmgitgraf/readiness_evidence.py', 'drmgitgraf/target_pipeline.py']
+    paths: ['drmgitgraf/**', 'tests/**', 'data/contracts.json', 'benchmarks/**', '.github/workflows/**']
   workflow_dispatch:
 permissions:
   contents: read
