@@ -25,3 +25,17 @@ class IntelligenceTests(unittest.TestCase):
         with patch('drmgitgraf.dependency_graph._PathIndex.overlapping', return_value=[]):
             with self.assertRaises(AssertionError):
                 self.assertEqual(plan_rollup(changes).waves, expected)
+
+
+    def test_mutant_case_sensitive_index(self):
+        changes = (Change('a', ('X',)), Change('b', ('x/y',)))
+        expected = reference_waves(changes)
+        self.assertEqual(plan_rollup(changes).waves, expected)
+        from drmgitgraf.dependency_graph import _PathIndex
+        original = _PathIndex.overlapping
+        def mutant(index, path):
+            return [item for item in original(index, path)
+                    if item[1].split('/')[0] == path.split('/')[0]]
+        with patch.object(_PathIndex, 'overlapping', mutant):
+            with self.assertRaises(AssertionError):
+                self.assertEqual(plan_rollup(changes).waves, expected)

@@ -916,6 +916,14 @@
       "sources": [
         "drmgitgraf/resolution_evidence.py"
       ]
+    },
+    {
+      "test": "test_intelligence.IntelligenceTests.test_mutant_case_sensitive_index",
+      "kind": "experiment",
+      "sources": [
+        "drmgitgraf/dependency_graph.py",
+        "drmgitgraf/test_intelligence.py"
+      ]
     }
   ]
 }
