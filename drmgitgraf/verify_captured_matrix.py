@@ -1,5 +1,6 @@
 """Read authenticated GitHub API observations, never write repository state."""
 import json
+from pathlib import Path
 import os
 import subprocess
 from .evidence_decode import decode_matrix
@@ -16,13 +17,13 @@ def main():
     run = api(f"repos/{repo}/actions/runs/{run_id}")
     jobs = api(f"repos/{repo}/actions/runs/{run_id}/attempts/{run['run_attempt']}/jobs?per_page=100")
     captures = []
-    for workspace in _ROOTS:
+    for index, workspace in enumerate(_ROOTS):
         name = f"metadata ({workspace})" if workspace else "metadata"
         matches = [j for j in jobs["jobs"] if j["name"] == name]
         if len(matches) != 1:
             raise ValueError("missing or duplicate matrix job")
         job = matches[0]
-        log = api(f"repos/{repo}/actions/jobs/{job['id']}/logs",raw=True)
+        log = Path(f"captures/cargo-{index}/cargo-evidence.txt").read_text()
         captures.append((log,job,run,workspace))
     for result in decode_matrix(captures,source,head):
         print("VERIFIED_CARGO",json.dumps(dict(workspace=result.workspace,source_sha=result.source_sha,
