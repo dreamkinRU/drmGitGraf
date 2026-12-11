@@ -46,3 +46,21 @@ def inspect_declarations(snapshot):
         'full Cargo feature resolution not observed',
         'Rust/Tauri/TypeScript dependency evidence incomplete',
     ))
+
+def collect_from_git(head, roots, read_commit, read_tree, read_blob):
+    """Read through a trusted Git transport; validate returned object identities."""
+    import re
+    if not re.fullmatch(r'[0-9a-f]{40}', head):
+        raise ValueError('invalid commit identity')
+    commit = read_commit(head)
+    if commit.get('sha') != head:
+        raise ValueError('commit identity mismatch')
+    tree_sha = commit['tree']['sha']
+    if not re.fullmatch(r'[0-9a-f]{40}', tree_sha):
+        raise ValueError('invalid tree identity')
+    tree = read_tree(tree_sha)
+    if tree.get('sha') != tree_sha:
+        raise ValueError('tree identity mismatch')
+    snapshot = collect_snapshot(head, roots, tree, read_blob)
+    snapshot['tree_sha'] = tree_sha
+    return snapshot

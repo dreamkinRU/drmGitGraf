@@ -677,6 +677,13 @@
       "sources": [
         "drmgitgraf/dependency_inventory.py"
       ]
+    },
+    {
+      "test": "test_dependency_inventory.InventoryTests.test_commit_binding",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/dependency_inventory.py"
+      ]
     }
   ]
 }

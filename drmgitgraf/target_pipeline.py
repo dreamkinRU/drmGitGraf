@@ -1,6 +1,7 @@
 """Host-facing pure target state integration: never publishes or bypasses CI."""
 from dataclasses import dataclass
 from .dependency_graph import Change
+from .dependency_inventory import inspect_declarations, Inventory
 from .manifest_graph import build_graph, CargoGraph
 from .snapshot_refresh import refresh_graph, refresh_with_prepared_sandbox
 from .metadata_compare import MetadataComparison, compare_metadata
@@ -19,6 +20,7 @@ class TargetReview:
     ready_for_host_review: bool
     publishable: bool = False
     modeled_edges: tuple = ()
+    inventory: Inventory | None = None
 
 
 def plan_final_target(changes: tuple[Change, ...], edits: tuple[Edit, ...],
@@ -35,6 +37,7 @@ def plan_final_target(changes: tuple[Change, ...], edits: tuple[Edit, ...],
     # Preserve diagnostic review for stale snapshots, never authorize them.
     graph = (refresh_graph(snapshot, observed_head)
              if snapshot.get('source_sha') == observed_head else build_graph(snapshot))
+    inventory = inspect_declarations(snapshot)
     modeled_edges = ()
     if sandbox_evidence is not None:
         graph, modeled_edges = refresh_with_prepared_sandbox(snapshot, observed_head, sandbox_evidence, preparation_script)
@@ -57,4 +60,4 @@ def plan_final_target(changes: tuple[Change, ...], edits: tuple[Edit, ...],
     ci = WORKFLOWS
     return TargetReview(graph, checks, patch, preflight, ci,
                         tuple(sorted(set(blockers))), not blockers and patch.ready_for_host_review,
-                        modeled_edges=modeled_edges)
+                        modeled_edges=modeled_edges, inventory=inventory)

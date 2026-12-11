@@ -16,3 +16,19 @@ class InventoryTests(unittest.TestCase):
             collect_snapshot('a'*40, ('',), dict(tree,truncated=True), lambda _:content)
         with self.assertRaises(ValueError):
             collect_snapshot('a'*40, ('',), tree, lambda _:content+'#tamper')
+
+    def test_commit_binding(self):
+        from drmgitgraf.dependency_inventory import collect_from_git
+        head, tree_sha = 'a'*40, 'b'*40
+        content = '[workspace]\nmembers=[]\n'
+        tree = {'sha':tree_sha,'truncated':False,'tree':[
+            {'path':'Cargo.toml','type':'blob','mode':'100644','sha':blob_sha(content)}]}
+        commit = {'sha':head,'tree':{'sha':tree_sha}}
+        self.assertEqual(collect_from_git(head, ('',), lambda _:commit,
+                         lambda _:tree, lambda _:content)['tree_sha'], tree_sha)
+        with self.assertRaises(ValueError):
+            collect_from_git(head, ('',), lambda _:commit,
+                             lambda _:dict(tree,sha='c'*40), lambda _:content)
+        with self.assertRaises(ValueError):
+            collect_from_git(head, ('',), lambda _:dict(commit,sha='c'*40),
+                             lambda _:tree, lambda _:content)
