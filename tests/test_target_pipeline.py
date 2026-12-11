@@ -17,7 +17,7 @@ class TargetPipelineTests(unittest.TestCase):
                     'crates/base/Cargo.toml':{'content':pkg,'blob_sha':blob_sha(pkg)},
                 }}
 
-    def candidate(self, head=SOURCE_COMMIT, source=None, extra=()):
+    def candidate(self, head=SOURCE_COMMIT, source=None, extra=(), **kwargs):
         first = blob_sha('old')
         return plan_final_target(
             (Change('first', ('crates/base/src/lib.rs',)),),
@@ -25,7 +25,7 @@ class TargetPipelineTests(unittest.TestCase):
             {'crates/base/src/lib.rs':first}, SOURCE_COMMIT, head,
             ('crates/base/src/lib.rs',),
             source if source is not None else self.snapshot(),
-            frozenset({'cargo'}), extra)
+            frozenset({'cargo'}), extra, **kwargs)
 
     def test_missing_metadata_forces_full_ci(self):
         r=self.candidate()
@@ -65,6 +65,46 @@ class TargetPipelineTests(unittest.TestCase):
         r=self.candidate(extra=(metadata,))
         self.assertEqual(r.required_ci, WORKFLOWS)
         self.assertTrue(any('metadata mismatch' in b for b in r.blockers))
+
+    def test_unverified_full_metadata_is_not_observation(self):
+        raw = {'version':1,'packages':[{'id':'p'}],
+               'resolve':{'nodes':[{'id':'p','features':[],'deps':[]}]}}
+        result = self.candidate(full_metadata=raw)
+        self.assertIsNone(result.resolution)
+        self.assertTrue(any('resolver provenance invalid' in b for b in result.blockers))
+        self.assertFalse(result.publishable)
+
+    def test_attested_resolver_does_not_waive_other_workspaces(self):
+        from drmgitgraf.resolution_evidence import metadata_digest
+        snap = self.snapshot()
+        snap['tree_sha'] = 'b'*40
+        raw = {'format_version':1,'packages':[{'id':'p'}],
+               'resolve':{'nodes':[{'id':'p','features':[],'deps':[]}]}}
+        evidence = {'kind':'ACTUAL_CARGO_METADATA_RESOLVED_FROM_GITHUB_CI',
+                    'source_sha':SOURCE_COMMIT,'tree_sha':snap['tree_sha'],
+                    'workspace':'','run_id':1,'job_id':2,
+                    'cargo_version':'cargo 1.90','rustc_version':'rustc 1.90',
+                    'runner_os':'Linux',
+                    'command':['cargo','metadata','--locked','--format-version','1'],
+                    'metadata':raw,'metadata_sha256':metadata_digest(raw)}
+        job = {'run_id':1,'job_id':2,'head_sha':SOURCE_COMMIT,
+               'conclusion':'success','metadata_sha256':metadata_digest(raw)}
+        result = self.candidate(source=snap, full_metadata=evidence, observed_job=job)
+        self.assertIsNotNone(result.resolution)
+        self.assertFalse(result.ready_for_host_review)
+        self.assertEqual(result.required_ci, WORKFLOWS)
+
+    def test_ipc_inventory_does_not_bypass_typechecks(self):
+        from drmgitgraf.manifest_graph import blob_sha
+        rust = '#[tauri::command]\nfn load_model() {}\nfn main(){tauri::generate_handler![load_model];}'
+        ts = "invoke('load_model')"
+        inventory = {'source_sha':SOURCE_COMMIT,'files':{
+            'apps/desktop/src/App.ts':{'content':ts,'blob_sha':blob_sha(ts)},
+            'apps/desktop/src-tauri/src/lib.rs':{'content':rust,'blob_sha':blob_sha(rust)}}}
+        result = self.candidate(ipc_snapshot=inventory)
+        self.assertTrue(result.ipc.matched)
+        self.assertFalse(result.publishable)
+        self.assertTrue(any('runtime checks absent' in b for b in result.blockers))
 
 
 if __name__ == '__main__':

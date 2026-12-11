@@ -23,6 +23,7 @@ class TargetReview:
     inventory: Inventory | None = None
     resolution: object = None
     contract_candidates: tuple = ()
+    ipc: object = None
 
 
 def plan_final_target(changes: tuple[Change, ...], edits: tuple[Edit, ...],
@@ -31,7 +32,8 @@ def plan_final_target(changes: tuple[Change, ...], edits: tuple[Edit, ...],
                       snapshot: dict, available_tools: frozenset[str],
                       metadata_summaries: tuple[dict, ...] = (),
                       sandbox_evidence=None, preparation_script=None,
-                      full_metadata=None, contract_rows=()) -> TargetReview:
+                      full_metadata=None, contract_rows=(), observed_job=None,
+                      ipc_snapshot=None) -> TargetReview:
     """Prepare one patch and conservative checks with explicit missing evidence.
 
     The host must still obtain provenance, authorizations, actual test results,
@@ -49,11 +51,27 @@ def plan_final_target(changes: tuple[Change, ...], edits: tuple[Edit, ...],
     paths = tuple(sorted({p for change in changes for p in change.paths}))
     preflight = plan_preflight(paths, available_tools)
     checks = tuple(compare_metadata(graph, summary) for summary in metadata_summaries)
-    from .resolved_metadata import parse_resolution
+    from .resolution_evidence import verify_full_metadata
+    from .cross_language import inspect_ipc
     from .contract_registry import affected_contracts
-    resolution = parse_resolution(full_metadata) if full_metadata is not None else None
-    candidates = affected_contracts(contract_rows, paths)
     blockers = list(inventory.blockers) + list(patch.blockers) + list(preflight.blocked) + list(graph.unresolved)
+    resolution = None
+    if full_metadata is not None:
+        try:
+            # This does not trust a self-asserted host_verified flag. The
+            # separate observed_job must be independently fetched and checked.
+            resolution = verify_full_metadata(full_metadata, observed_head,
+                        snapshot.get('tree_sha'), observed_job)
+        except (ValueError, KeyError, TypeError) as exc:
+            blockers.append(f'Cargo resolver provenance invalid: {exc}')
+    ipc = None
+    if ipc_snapshot is not None:
+        try:
+            ipc = inspect_ipc(ipc_snapshot, observed_head)
+            blockers.extend(ipc.blockers)
+        except (ValueError, KeyError, TypeError) as exc:
+            blockers.append(f'Rust/Tauri/TypeScript source provenance invalid: {exc}')
+    candidates = affected_contracts(contract_rows, paths)
     blockers.extend(f'metadata mismatch in {m.workspace}: {problem}' for m in checks for problem in m.discrepancies)
     observed = {m.workspace for m in checks if m.partial_verified}
     roots = {n.workspace for n in graph.nodes}
@@ -67,4 +85,5 @@ def plan_final_target(changes: tuple[Change, ...], edits: tuple[Edit, ...],
     ci = WORKFLOWS
     return TargetReview(graph, checks, patch, preflight, ci,
                         tuple(sorted(set(blockers))), not blockers and patch.ready_for_host_review,
-                        modeled_edges=modeled_edges, inventory=inventory, resolution=resolution, contract_candidates=candidates)
+                        modeled_edges=modeled_edges, inventory=inventory, resolution=resolution,
+                        contract_candidates=candidates, ipc=ipc)

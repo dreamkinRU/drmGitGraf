@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "baseline": "b9dc1b1b8d942493c3ac297bddf6ce000fe64049",
-  "mapping": "provisional module hints; all tests mandatory",
+  "baseline": "06082bcd327148aa9151f8ef9abc0add27ba1dbb",
+  "mapping": "Assertion-level review retained for prior ambiguous cases; invariants never waived; classifications advisory only",
   "tests": [
     {
       "test": "test_affected.AffectedTests.test_docs_only_not_a_rust_change",
@@ -99,6 +99,104 @@
       "kind": "review",
       "sources": [
         "drmgitgraf/ci_metrics.py"
+      ]
+    },
+    {
+      "test": "test_contract_migration.ContractMigrationTests.test_changed_guarantee_requires_version_and_approval",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/contract_registry.py"
+      ]
+    },
+    {
+      "test": "test_contract_migration.ContractMigrationTests.test_invariant_downgrade_and_version_regression_block",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/contract_registry.py"
+      ]
+    },
+    {
+      "test": "test_contract_migration.ContractMigrationTests.test_semantics_never_skip_implementation_or_experiment",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/contract_registry.py"
+      ]
+    },
+    {
+      "test": "test_contract_migration.ContractMigrationTests.test_unchanged_contract_is_compatible",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/contract_registry.py"
+      ]
+    },
+    {
+      "test": "test_contract_migration.ContractMigrationTests.test_unregistered_removal_and_duplicate_block",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/contract_registry.py"
+      ]
+    },
+    {
+      "test": "test_contract_registry.RegistryTests.test_coverage",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/contract_registry.py"
+      ]
+    },
+    {
+      "test": "test_cross_language.CrossLanguageTests.test_dynamic_call_blocks",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/cross_language.py"
+      ]
+    },
+    {
+      "test": "test_cross_language.CrossLanguageTests.test_missing_definition_blocks",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/cross_language.py"
+      ]
+    },
+    {
+      "test": "test_cross_language.CrossLanguageTests.test_missing_handler_blocks",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/cross_language.py"
+      ]
+    },
+    {
+      "test": "test_cross_language.CrossLanguageTests.test_missing_language_blocks",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/cross_language.py"
+      ]
+    },
+    {
+      "test": "test_cross_language.CrossLanguageTests.test_registered_ipc_is_only_advisory",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/cross_language.py"
+      ]
+    },
+    {
+      "test": "test_cross_language.CrossLanguageTests.test_tampered_content_and_stale_head_fail",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/cross_language.py"
+      ]
+    },
+    {
+      "test": "test_dependency_inventory.InventoryTests.test_commit_binding",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/dependency_inventory.py"
+      ]
+    },
+    {
+      "test": "test_dependency_inventory.InventoryTests.test_features_and_missing_inputs",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/dependency_inventory.py"
       ]
     },
     {
@@ -364,9 +462,89 @@
     },
     {
       "test": "test_real_ab_evidence.RealABEvidenceTests.test_pinned_actions_results_are_separate_from_simulation",
-      "kind": "review",
+      "kind": "experiment",
       "sources": [
         "drmgitgraf/ci_metrics.py"
+      ]
+    },
+    {
+      "test": "test_resolution_evidence.ResolverEvidenceTests.test_changed_payload_or_job_digest_rejected",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/resolution_evidence.py"
+      ]
+    },
+    {
+      "test": "test_resolution_evidence.ResolverEvidenceTests.test_exact_host_attestation",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/resolution_evidence.py"
+      ]
+    },
+    {
+      "test": "test_resolution_evidence.ResolverEvidenceTests.test_never_trust_bare_resolver_or_claimed_flag",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/resolution_evidence.py"
+      ]
+    },
+    {
+      "test": "test_resolution_evidence.ResolverEvidenceTests.test_non_numeric_ids_and_missing_toolchain_rejected",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/resolution_evidence.py"
+      ]
+    },
+    {
+      "test": "test_resolution_evidence.ResolverEvidenceTests.test_partial_or_failed_run_rejected",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/resolution_evidence.py"
+      ]
+    },
+    {
+      "test": "test_resolution_evidence.ResolverEvidenceTests.test_stale_tree_or_head_rejected",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/resolution_evidence.py"
+      ]
+    },
+    {
+      "test": "test_resolved_metadata.ResolutionTests.test_resolution_and_missing_node",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/resolved_metadata.py"
+      ],
+      "contract": "DEP-002",
+      "version": 1,
+      "guarantee": "Incomplete resolver graph is rejected"
+    },
+    {
+      "test": "test_resolved_strict.StrictResolutionTests.test_duplicate_features_rejected",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/resolved_metadata.py"
+      ]
+    },
+    {
+      "test": "test_resolved_strict.StrictResolutionTests.test_invalid_dependency_kind_rejected",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/resolved_metadata.py"
+      ]
+    },
+    {
+      "test": "test_resolved_strict.StrictResolutionTests.test_missing_dependency_kinds_rejected",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/resolved_metadata.py"
+      ]
+    },
+    {
+      "test": "test_resolved_strict.StrictResolutionTests.test_real_format_version_field_supported",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/resolved_metadata.py"
       ]
     },
     {
@@ -513,6 +691,37 @@
       ]
     },
     {
+      "test": "test_snapshot_refresh.RefreshTests.test_modeled_edge_is_not_resolver_evidence",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/snapshot_refresh.py",
+        "drmgitgraf/manifest_graph.py"
+      ]
+    },
+    {
+      "test": "test_snapshot_refresh.RefreshTests.test_prepared_manifest",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/snapshot_refresh.py",
+        "drmgitgraf/sandbox_upstream.py"
+      ]
+    },
+    {
+      "test": "test_snapshot_refresh.RefreshTests.test_refresh_and_stale",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/snapshot_refresh.py"
+      ]
+    },
+    {
+      "test": "test_snapshot_refresh.RefreshTests.test_tampered_script",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/snapshot_refresh.py",
+        "drmgitgraf/sandbox_upstream.py"
+      ]
+    },
+    {
       "test": "test_stress.StressTests.test_hundred_changes",
       "kind": "review",
       "sources": [
@@ -538,6 +747,24 @@
       "kind": "review",
       "sources": [
         "drmgitgraf/dependency_graph.py"
+      ]
+    },
+    {
+      "test": "test_target_pipeline.TargetPipelineTests.test_attested_resolver_does_not_waive_other_workspaces",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/target_pipeline.py",
+        "drmgitgraf/resolution_evidence.py",
+        "drmgitgraf/cross_language.py"
+      ]
+    },
+    {
+      "test": "test_target_pipeline.TargetPipelineTests.test_ipc_inventory_does_not_bypass_typechecks",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/target_pipeline.py",
+        "drmgitgraf/resolution_evidence.py",
+        "drmgitgraf/cross_language.py"
       ]
     },
     {
@@ -569,6 +796,15 @@
       "kind": "review",
       "sources": [
         "drmgitgraf/target_pipeline.py"
+      ]
+    },
+    {
+      "test": "test_target_pipeline.TargetPipelineTests.test_unverified_full_metadata_is_not_observation",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/target_pipeline.py",
+        "drmgitgraf/resolution_evidence.py",
+        "drmgitgraf/cross_language.py"
       ]
     },
     {
@@ -650,68 +886,6 @@
       "sources": [
         "drmgitgraf/sandbox_upstream.py"
       ]
-    },
-    {
-      "test": "test_snapshot_refresh.RefreshTests.test_refresh_and_stale",
-      "kind": "invariant",
-      "sources": [
-        "drmgitgraf/snapshot_refresh.py"
-      ]
-    },
-    {
-      "test": "test_contract_registry.RegistryTests.test_coverage",
-      "kind": "invariant",
-      "sources": [
-        "drmgitgraf/contract_registry.py"
-      ]
-    },
-    {
-      "test": "test_snapshot_refresh.RefreshTests.test_prepared_manifest",
-      "kind": "invariant",
-      "sources": [
-        "drmgitgraf/snapshot_refresh.py",
-        "drmgitgraf/sandbox_upstream.py"
-      ]
-    },
-    {
-      "test": "test_snapshot_refresh.RefreshTests.test_tampered_script",
-      "kind": "invariant",
-      "sources": [
-        "drmgitgraf/snapshot_refresh.py",
-        "drmgitgraf/sandbox_upstream.py"
-      ]
-    },
-    {
-      "test": "test_snapshot_refresh.RefreshTests.test_modeled_edge_is_not_resolver_evidence",
-      "kind": "invariant",
-      "sources": [
-        "drmgitgraf/snapshot_refresh.py",
-        "drmgitgraf/manifest_graph.py"
-      ]
-    },
-    {
-      "test": "test_dependency_inventory.InventoryTests.test_features_and_missing_inputs",
-      "kind": "invariant",
-      "sources": [
-        "drmgitgraf/dependency_inventory.py"
-      ]
-    },
-    {
-      "test": "test_dependency_inventory.InventoryTests.test_commit_binding",
-      "kind": "invariant",
-      "sources": [
-        "drmgitgraf/dependency_inventory.py"
-      ]
-    },
-    {
-      "test": "test_resolved_metadata.ResolutionTests.test_resolution_and_missing_node",
-      "kind": "invariant",
-      "sources": [
-        "drmgitgraf/resolved_metadata.py"
-      ],
-      "contract": "DEP-002",
-      "version": 1,
-      "guarantee": "Incomplete resolver graph is rejected"
     }
   ]
 }
