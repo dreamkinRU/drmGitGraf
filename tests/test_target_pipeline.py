@@ -53,7 +53,8 @@ class TargetPipelineTests(unittest.TestCase):
         r=self.candidate(extra=(metadata,))
         self.assertTrue(r.ready_for_host_review, r.blockers)
         self.assertFalse(r.publishable)
-        self.assertIn('Core', r.required_ci)
+        self.assertEqual(r.required_ci, WORKFLOWS)
+        self.assertFalse(r.metadata[0].full_resolution_verified)
         self.assertEqual(r.metadata[0].partial_verified, True)
 
     def test_metadata_inconsistent_reverts_full_ci(self):

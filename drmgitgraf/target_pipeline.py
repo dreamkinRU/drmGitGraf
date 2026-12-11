@@ -43,6 +43,9 @@ def plan_final_target(changes: tuple[Change, ...], edits: tuple[Edit, ...],
     if missing:
         blockers.append('missing real Cargo metadata: ' + ', '.join(sorted(missing)))
     # No narrowing when metadata, trust roots, or source mapping are incomplete.
-    ci = WORKFLOWS if blockers else preflight.required_ci
+    if graph.source_sha != observed_head:
+        blockers.append('dependency snapshot HEAD mismatch')
+    # Impact estimates are advisory; partial metadata cannot waive mandatory CI.
+    ci = WORKFLOWS
     return TargetReview(graph, checks, patch, preflight, ci,
                         tuple(sorted(set(blockers))), not blockers and patch.ready_for_host_review)
