@@ -117,11 +117,12 @@ class TargetPipelineTests(unittest.TestCase):
         self.assertTrue(all(p.route == 'refresh_head_and_sources' for p in stale.forecasts))
         self.assertEqual(stale.required_ci, WORKFLOWS)
 
-if __name__ == '__main__':
-    unittest.main()
-
     def test_readiness_pipeline_preserves_runtime_blocker(self):
         result = self.candidate()
         self.assertIn('IPC runtime evidence incomplete', result.readiness.blockers)
         self.assertTrue(set(result.blockers) <= set(result.readiness.blockers))
         self.assertFalse(result.readiness.publishable)
+
+
+if __name__ == '__main__':
+    unittest.main()
