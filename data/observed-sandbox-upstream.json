@@ -1,0 +1,19 @@
+{
+  "kind": "PINNED_GITHUB_UPSTREAM_MANIFEST_NOT_PREPARED_NATIVE_SOURCE",
+  "source_repository": "dreamkinRU/drmLLMstudio",
+  "source_commit": "242bb0c319d53dee7f1dd4ca12cdecb2a9a902a0",
+  "workflow_blob_sha": "eda0c10b2dde1d6f98f3b0bf271980a3f6c27c4e",
+  "preparation_blob_sha": "452cd1da17d0ec92722fa4bfb75c5e6eda1a304e",
+  "upstream_repository": "TarunKurella/sandboxrs-windows",
+  "upstream_commit": "81e14e5567fab1b88236e0b89c6741e8aa5f8f58",
+  "upstream_path": "tools/sandbox-compat/upstream/Cargo.toml",
+  "upstream_blob_sha": "3fc7696d3c0203f4d28fa48abd91f086d8856806",
+  "upstream_manifest": "[package]\nname = \"sandboxrs-windows\"\nversion = \"0.1.1\"\nedition = \"2021\"\nrust-version = \"1.90\"\ndescription = \"No-admin Windows process sandbox library with a std::process::Command-like API\"\nlicense = \"MIT\"\ndocumentation = \"https://docs.rs/sandboxrs-windows\"\nhomepage = \"https://github.com/TarunKurella/sandboxrs-windows\"\nrepository = \"https://github.com/TarunKurella/sandboxrs-windows\"\nreadme = \"README.md\"\nkeywords = [\n  \"windows\",\n  \"sandbox\",\n  \"appcontainer\",\n  \"process-isolation\",\n  \"security\",\n]\ncategories = [\"os::windows-apis\", \"development-tools::testing\", \"security\"]\nexclude = [\n  \".github/\",\n  \"evals/results/\",\n  \"FUTUREPLAN.md\",\n  \"PLAN.md\",\n  \"examples/\",\n  \"schemas/\",\n  \"tests/\",\n]\n\n[lib]\nname = \"sandboxrs_windows\"\npath = \"src/lib.rs\"\n\n[[bin]]\nname = \"sandboxrs\"\npath = \"src/bin/sandboxrs.rs\"\n\n[[bin]]\nname = \"sandboxrs-test-attacker\"\npath = \"src/bin/sandboxrs-test-attacker.rs\"\n\n[dependencies]\nflatbuffers = \"24\"\nserde = { version = \"1\", features = [\"derive\"] }\nserde_json = \"1\"\n\n[target.'cfg(windows)'.dependencies]\nrappct = \"0.13.3\"\nwindows-sys = { version = \"0.59\", features = [\n  \"Win32_Foundation\",\n  \"Win32_Security\",\n  \"Win32_Security_Authorization\",\n  \"Win32_Storage_FileSystem\",\n  \"Win32_System_Console\",\n  \"Win32_System_Environment\",\n  \"Win32_System_IO\",\n  \"Win32_System_JobObjects\",\n  \"Win32_System_LibraryLoader\",\n  \"Win32_System_Pipes\",\n  \"Win32_System_Threading\",\n] }\n",
+  "notes": [
+    "Source pin verified in drmLLMstudio .github/workflows/llama-native.yml and tools/sandbox-compat/prepare_upstream.py.",
+    "Upstream Cargo.toml was fetched by GitHub at exact commit and checked against its blob SHA.",
+    "Native CI mutates Rust source files after checkout; this attestation is only about the unmodified manifest and must not certify the prepared source, Windows security, or Cargo feature resolution.",
+    "Pinned prepare_native_fixture.py appends [features] drm-native-fixture and [dependencies.drm-llm] path ../../../crates/drm-llm; prepared manifest metadata NOT observed, remains blocker."
+  ],
+  "native_fixture_blob_sha": "70a94c03af9d8749256abaac40558e3971fb3571"
+}

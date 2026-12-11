@@ -1,18 +1,16 @@
-# drmGitGraf — pure target-state graph + real CI experiments
+# drmGitGraf — pure target-state graph + observed GitHub CI
 
-Independent experimental home for `drmSmartBtn` and Target State Execution. The model **does not execute GitHub writes, CI, or shell commands**. GitHub publishing and approval are host responsibilities.
+Independent experimental home for `drmSmartBtn` and Target State Execution. The Python model **does not execute GitHub writes, CI, or shell commands**; authenticated host authorization and mandatory platform gates remain separate.
 
-## Verified capabilities
+## Capabilities
 
-- Detailed immutable step-zero and forecast depths +1..+4, with a separate confirmation button, documented in [SMART-BUTTON](docs/SMART-BUTTON.md).
-- Dependency DAG and safe rollup planning: `drmgitgraf/dependency_graph.py`, `batch.py`.
-- Conservative affected-package and multi-workspace cheap-preflight recipes: `affected.py`, `preflight.py`.
-- Verified Cargo.toml snapshot parsing including target/build/dev/optional dependencies and an unresolved dynamically-fetched upstream: `manifest_graph.py`, [Cargo snapshot](data/observed-cargo-manifests.json).
-- Offline candidate patch with expected HEAD, source blob anchors and conflict checks: `patch_plan.py`.
-- Actual GitHub Actions A/B, four sequential runs versus one Rollup, identical final source tree, [evidence](docs/REAL-CI-EXPERIMENT.md) and [machine data](data/ci-ab-results.json). This is only a lightweight Python CI demonstration, not measured Windows/Rust savings.
-- [Detailed stage reports 7–8](reports/cycles-007-008.md) and [9–10](reports/cycles-009-010.md).
-- [Detailed next-step forecast +1..+4](docs/NEXT-FORECASTS.md).
+- Full step zero and four *preview-only* forecast depths +1..+4: [SMART-BUTTON](docs/SMART-BUTTON.md) and [NEXT-FORECASTS](docs/NEXT-FORECASTS.md). Confirm execution separately; previews never publish.
+- Deterministic DAG Rollup, safe multi-workspace preflight and path scope: `dependency_graph.py`, `batch.py`, `preflight.py`, `patch_plan.py`.
+- Verified first-party 12-manifest Cargo snapshot and independent pinned third-party Sandbox upstream (unsigned external source; prepared fixture adds an unverified drm-llm path edge): `manifest_graph.py`, `sandbox_upstream.py`, `data/observed-cargo-manifests.json`, `data/observed-sandbox-upstream.json`.
+- **Real historical root** `cargo metadata --locked --no-deps` parsed from Core CI logs, 8 local root packages / 9 local path edges, compared with pinned manifest graph: `metadata_compare.py`, `data/observed-cargo-metadata-root.json`. Other three workspace metadata results and full Cargo feature resolution **not verified**.
+- Host-facing pure integrated final patch/preflight preview, with fail-closed CI coverage and **no write authorization**: `target_pipeline.py`.
+- **Real lightweight Python GitHub Actions A/B**: four successive successful jobs (67 s summed) versus one Rollup job (17 s), identical final Git tree: [experiment](docs/REAL-CI-EXPERIMENT.md). This is **not** a Rust/Windows speed-up claim.
+- Representative Rust/Windows heavy CI test is **not executed**, because the source repository and its PRs must remain unchanged: [safe protocol](docs/HEAVY-CI-EXPERIMENT.md).
+- Detailed reports: [11–12](reports/cycles-011-012.md), [13–14](reports/cycles-013-014.md) (previous stage reports remain available).
 
-Offline verification: `python -m unittest discover -s tests -v`. The repository's own GitHub CI also runs these Python tests. Rust toolchains and platform-specific Windows/Vulkan/AppContainer checks are not available in the modeling container and remain mandatory where required.
-
-Do **not** change drmGitGraf main, drmLLMstudio main, PR #154 or PR #155 while experimenting on the dedicated test branch. All expected-sha guards and non-force fast-forwards remain required. No merge is requested.
+Test Python model: `python -m unittest discover -s tests -v`. Native AppContainer, Vulkan, trusted launcher and production IPC checks remain mandatory and were not replaced by this model. Never modify `drmGitGraf/main`, `drmLLMstudio/main` or PR #154/#155 in these experiments. All allowed test-branch publications use `expected_sha` and `force=false`.

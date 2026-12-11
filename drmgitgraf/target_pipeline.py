@@ -1,0 +1,48 @@
+"""Host-facing pure target state integration: never publishes or bypasses CI."""
+from dataclasses import dataclass
+from .dependency_graph import Change
+from .manifest_graph import build_graph, CargoGraph
+from .metadata_compare import MetadataComparison, compare_metadata
+from .patch_plan import Edit, PatchCandidate, plan_patch
+from .preflight import Preflight, WORKFLOWS, plan_preflight
+
+
+@dataclass(frozen=True)
+class TargetReview:
+    graph: CargoGraph
+    metadata: tuple[MetadataComparison, ...]
+    patch: PatchCandidate
+    preflight: Preflight
+    required_ci: tuple[str, ...]
+    blockers: tuple[str, ...]
+    ready_for_host_review: bool
+    publishable: bool = False
+
+
+def plan_final_target(changes: tuple[Change, ...], edits: tuple[Edit, ...],
+                      observed_blobs: dict[str, str], expected_head: str,
+                      observed_head: str, baseline_paths: tuple[str, ...],
+                      snapshot: dict, available_tools: frozenset[str],
+                      metadata_summaries: tuple[dict, ...] = ()) -> TargetReview:
+    """Prepare one patch and conservative checks with explicit missing evidence.
+
+    The host must still obtain provenance, authorizations, actual test results,
+    current Git branch HEAD and use Git Data expected_sha/force=false.
+    """
+    graph = build_graph(snapshot)
+    patch = plan_patch(changes, edits, observed_blobs, expected_head,
+                       observed_head, baseline_paths)
+    paths = tuple(sorted({p for change in changes for p in change.paths}))
+    preflight = plan_preflight(paths, available_tools)
+    checks = tuple(compare_metadata(graph, summary) for summary in metadata_summaries)
+    blockers = list(patch.blockers) + list(preflight.blocked) + list(graph.unresolved)
+    blockers.extend(f'metadata mismatch in {m.workspace}: {problem}' for m in checks for problem in m.discrepancies)
+    observed = {m.workspace for m in checks if m.partial_verified}
+    roots = {n.workspace for n in graph.nodes}
+    missing = roots - observed
+    if missing:
+        blockers.append('missing real Cargo metadata: ' + ', '.join(sorted(missing)))
+    # No narrowing when metadata, trust roots, or source mapping are incomplete.
+    ci = WORKFLOWS if blockers else preflight.required_ci
+    return TargetReview(graph, checks, patch, preflight, ci,
+                        tuple(sorted(set(blockers))), not blockers and patch.ready_for_host_review)

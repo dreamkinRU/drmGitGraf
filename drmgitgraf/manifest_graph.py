@@ -161,6 +161,38 @@ def build_graph(snapshot: dict) -> CargoGraph:
                 issues.append(f'workspace membership collision: {directory}')
             directories[directory] = parsed[path]
             workspace_by_dir[directory] = root
+    # An external manifest is *never* treated as an ordinary repo member.
+    # Only the precise upstream identity attested by first-party pinned CI
+    # may become a graph node. This does not certify native runtime safety.
+    external = snapshot.get('external_manifests', {})
+    if type(external) is not dict:
+        raise ValueError('invalid external manifest attestations')
+    if external:
+        from .sandbox_upstream import (UPSTREAM_PATH, UPSTREAM_REPOSITORY,
+            UPSTREAM_COMMIT, UPSTREAM_BLOB_SHA, SOURCE_REPOSITORY,
+            SOURCE_COMMIT, WORKFLOW_BLOB_SHA, PREPARATION_BLOB_SHA,
+            NATIVE_FIXTURE_BLOB_SHA)
+        wanted = {'repository': UPSTREAM_REPOSITORY,
+                  'commit': UPSTREAM_COMMIT, 'blob_sha': UPSTREAM_BLOB_SHA,
+                  'source_repository': SOURCE_REPOSITORY,
+                  'source_commit': SOURCE_COMMIT,
+                  'workflow_blob_sha': WORKFLOW_BLOB_SHA,
+                  'preparation_blob_sha': PREPARATION_BLOB_SHA,
+                  'native_fixture_blob_sha': NATIVE_FIXTURE_BLOB_SHA}
+        if set(external) != {UPSTREAM_PATH} or external[UPSTREAM_PATH] != wanted:
+            issues.append('external manifest provenance mismatch')
+        elif snapshot.get('repo') != SOURCE_REPOSITORY or sha != SOURCE_COMMIT:
+            issues.append('external manifest pinned source mismatch')
+        elif UPSTREAM_PATH not in parsed:
+            issues.append('external manifest content missing')
+        else:
+            directory = UPSTREAM_PATH[:-len('/Cargo.toml')]
+            directories[directory] = parsed[UPSTREAM_PATH]
+            workspace_by_dir[directory] = 'tools/sandbox-compat/upstream'
+            # Native CI's pinned prepare_native_fixture.py appends both a
+            # drm-native-fixture feature and a path dependency on drm-llm.
+            # The unmodified upstream manifest cannot certify prepared CI code.
+            issues.append('prepared Sandbox upstream Cargo.toml not observed: native fixture appends drm-llm path dependency')
     nodes = []
     for directory, doc in sorted(directories.items()):
         name = doc.get('package', {}).get('name')

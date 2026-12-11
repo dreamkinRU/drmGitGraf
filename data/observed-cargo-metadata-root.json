@@ -1,0 +1,128 @@
+{
+  "kind": "ACTUAL_CARGO_METADATA_NO_DEPS_FROM_GITHUB_CI_LOG",
+  "source_repo": "dreamkinRU/drmLLMstudio",
+  "source_sha": "242bb0c319d53dee7f1dd4ca12cdecb2a9a902a0",
+  "run_id": 48822976947,
+  "job_id": 150116543787,
+  "cargo_command": "cargo metadata --locked --format-version 1 --no-deps",
+  "workspace": "",
+  "format_version": 1,
+  "resolve_present": false,
+  "packages": [
+    {
+      "name": "drm-runtime",
+      "directory": "crates/drm-runtime",
+      "dependencies": []
+    },
+    {
+      "name": "drm-contracts",
+      "directory": "crates/drm-contracts",
+      "dependencies": []
+    },
+    {
+      "name": "drm-storage",
+      "directory": "crates/drm-storage",
+      "dependencies": [
+        {
+          "name": "drm-contracts",
+          "alias": "drm-contracts",
+          "kind": "dependencies",
+          "target": "all",
+          "optional": false,
+          "directory": "crates/drm-contracts"
+        }
+      ]
+    },
+    {
+      "name": "drm-policy",
+      "directory": "crates/drm-policy",
+      "dependencies": [
+        {
+          "name": "drm-contracts",
+          "alias": "drm-contracts",
+          "kind": "dependencies",
+          "target": "all",
+          "optional": false,
+          "directory": "crates/drm-contracts"
+        }
+      ]
+    },
+    {
+      "name": "drm-resources",
+      "directory": "crates/drm-resources",
+      "dependencies": []
+    },
+    {
+      "name": "drm-platform",
+      "directory": "crates/drm-platform",
+      "dependencies": []
+    },
+    {
+      "name": "drm-composition",
+      "directory": "crates/drm-composition",
+      "dependencies": [
+        {
+          "name": "drm-contracts",
+          "alias": "drm-contracts",
+          "kind": "dependencies",
+          "target": "all",
+          "optional": false,
+          "directory": "crates/drm-contracts"
+        },
+        {
+          "name": "drm-llm",
+          "alias": "drm-llm",
+          "kind": "dependencies",
+          "target": "all",
+          "optional": false,
+          "directory": "crates/drm-llm"
+        },
+        {
+          "name": "drm-platform",
+          "alias": "drm-platform",
+          "kind": "dependencies",
+          "target": "all",
+          "optional": false,
+          "directory": "crates/drm-platform"
+        },
+        {
+          "name": "drm-policy",
+          "alias": "drm-policy",
+          "kind": "dependencies",
+          "target": "all",
+          "optional": false,
+          "directory": "crates/drm-policy"
+        },
+        {
+          "name": "drm-resources",
+          "alias": "drm-resources",
+          "kind": "dependencies",
+          "target": "all",
+          "optional": false,
+          "directory": "crates/drm-resources"
+        },
+        {
+          "name": "drm-runtime",
+          "alias": "drm-runtime",
+          "kind": "dependencies",
+          "target": "all",
+          "optional": false,
+          "directory": "crates/drm-runtime"
+        },
+        {
+          "name": "drm-storage",
+          "alias": "drm-storage",
+          "kind": "dependencies",
+          "target": "all",
+          "optional": false,
+          "directory": "crates/drm-storage"
+        }
+      ]
+    },
+    {
+      "name": "drm-llm",
+      "directory": "crates/drm-llm",
+      "dependencies": []
+    }
+  ]
+}
