@@ -670,6 +670,13 @@
         "drmgitgraf/snapshot_refresh.py",
         "drmgitgraf/manifest_graph.py"
       ]
+    },
+    {
+      "test": "test_dependency_inventory.InventoryTests.test_features_and_missing_inputs",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/dependency_inventory.py"
+      ]
     }
   ]
 }
