@@ -17,7 +17,7 @@ class NextEnginesTests(unittest.TestCase):
         self.assertEqual(recover(Evidence("a","a",("pending",))),"wait_without_duplicate_run")
 
     def test_reuse(self):
-        a=dict(tree="a",workflow_digest="b",source_tree="c",environment_digest="d",status="completed",conclusion="success",check="model")
+        a=dict(tree="a",workflow_digest="b",source_tree="c",environment_digest="d",workflow_id=1,workflow_path=".github/workflows/model.yml",run_id=1,job_id=2,head="a"*40,status="completed",conclusion="success",check="model")
         self.assertTrue(reusable(a,a,"model"))
         self.assertFalse(reusable(a,dict(a,tree="x"),"model"))
         self.assertFalse(reusable(a,dict(a,environment_digest=None),"model"))

@@ -119,7 +119,7 @@ class TargetPipelineTests(unittest.TestCase):
 
     def test_integrated_advisory_reuse_and_recovery(self):
         name=WORKFLOWS[0]
-        record=dict(tree="a",workflow_digest="b",source_tree="c",environment_digest="d",status="completed",conclusion="success",check=name)
+        record=dict(tree="a",workflow_digest="b",source_tree="c",environment_digest="d",workflow_id=1,workflow_path=".github/workflows/model.yml",run_id=1,job_id=2,head="a"*40,status="completed",conclusion="success",check=name)
         result=self.candidate(reuse_candidates=((name,record,record),))
         self.assertEqual(result.reusable_checks,(name,))
         self.assertEqual(result.required_ci,WORKFLOWS)

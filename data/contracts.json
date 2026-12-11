@@ -1083,6 +1083,30 @@
         "drmgitgraf/provenance.py",
         "drmgitgraf/readiness_evidence.py"
       ]
+    },
+    {
+      "test": "test_recovery_observed.RecoveryObservedTests.test_existing_success_and_pending_are_never_restarted",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/recovery.py",
+        "drmgitgraf/ci_reuse.py"
+      ]
+    },
+    {
+      "test": "test_recovery_observed.RecoveryObservedTests.test_commit_reconciliation_requires_observed_parent",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/recovery.py",
+        "drmgitgraf/ci_reuse.py"
+      ]
+    },
+    {
+      "test": "test_recovery_observed.RecoveryObservedTests.test_elapsed_ci_wall_time_and_no_unproven_reuse",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/recovery.py",
+        "drmgitgraf/ci_reuse.py"
+      ]
     }
   ]
 }
