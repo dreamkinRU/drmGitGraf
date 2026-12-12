@@ -47,8 +47,8 @@ class HistoryEvidenceTests(unittest.TestCase):
         collector,studio,claim,run,job,log=self.evidence()
         forged=log.replace("IPC_WEBVIEW_HISTORY_PASS", "echo IPC_WEBVIEW_HISTORY_PASS")
         # A prefixed pseudo-output is not the exact executed acceptance marker.
-        result=runtime_status(claim,run,job,forged,collector,studio)
-        self.assertFalse(result.history_success_verified)
+        with self.assertRaises(ValueError):
+            runtime_status(claim,run,job,forged,collector,studio)
         target=SimpleNamespace(blockers=(),ready_for_host_review=True)
         status=review_observed(target,((claim,run,job,forged),),collector["sha"],studio,collector)
         self.assertIn("IPC successful-history evidence incomplete",status.blockers)

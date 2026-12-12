@@ -38,6 +38,6 @@ def runtime_status(claim, run, job, log, collector_commit, studio_commit):
         raise ValueError("not a runtime claim")
     verify_kind(claim, run, job, log, collector_commit, studio_commit)
     import re
-    lines = [re.sub(r"^\\S+Z ", "", line).strip() for line in log.splitlines()]
+    lines = [re.sub(r"^\S+Z ", "", line).strip() for line in log.splitlines()]
     history = "IPC_WEBVIEW_HISTORY_PASS status hardware history-errors history-success pagination; cancellation unverified" in lines
     return RuntimeStatus(True, True, history, False)
