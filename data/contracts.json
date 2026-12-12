@@ -1242,6 +1242,22 @@
         "drmgitgraf/platform_ci_evidence.py",
         "drmgitgraf/technical_readiness.py"
       ]
+    },
+    {
+      "test": "test_platform_ci_evidence.PlatformEvidenceTests.test_historical_browser_not_promoted_to_current_collector",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/platform_ci_evidence.py",
+        "drmgitgraf/technical_readiness.py"
+      ]
+    },
+    {
+      "test": "test_platform_ci_evidence.PlatformEvidenceTests.test_browser_collector_marker_tampering_is_rejected",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/platform_ci_evidence.py",
+        "drmgitgraf/technical_readiness.py"
+      ]
     }
   ]
 }

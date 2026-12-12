@@ -26,6 +26,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          printf 'COLLECTOR_SOURCE_VERIFIED %s %s\n' "$GITHUB_SHA" "$(git rev-parse 'HEAD^{tree}')"
           test "$(git -C studio rev-parse HEAD)" = "9f31b7dfeb7f3226071e128a2d66d6c07613eaef"
           test "$(git -C studio rev-parse 'HEAD^{tree}')" = "cb7b2e1839fe4da70583a75af17514a66ef3f738"
           test -f studio/packages/visual/tests/desktop-browser.py

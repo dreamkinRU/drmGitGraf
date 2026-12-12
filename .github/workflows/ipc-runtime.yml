@@ -20,6 +20,13 @@ jobs:
           ref: 9f31b7dfeb7f3226071e128a2d66d6c07613eaef
           path: studio
           persist-credentials: false
+      - name: Verify exact collector checkout
+        shell: pwsh
+        run: |
+          $actual = (git rev-parse HEAD).Trim()
+          if ($actual -ne $env:GITHUB_SHA) { throw 'collector source SHA mismatch' }
+          $tree = (git rev-parse 'HEAD^{tree}').Trim()
+          Write-Host "COLLECTOR_SOURCE_VERIFIED $actual $tree"
       - uses: actions/setup-node@v4
         with:
           node-version-file: studio/.github/ci/node-version

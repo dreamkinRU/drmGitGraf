@@ -35,6 +35,7 @@ def fixture():
         artifact=dict(id=72,name=BROWSER_ARTIFACT_NAME,expired=False,
                       workflow_run=dict(id=70,head_sha=COLLECTOR)),
         log="\n".join((
+            "2026-12-12T00:00:00Z COLLECTOR_SOURCE_VERIFIED "+COLLECTOR+" "+TREE,
             "2026-12-12T00:00:00Z BROWSER_SOURCE_VERIFIED "+PINNED_STUDIO_SHA+" "+PINNED_STUDIO_TREE,
             "2026-12-12T00:00:01Z BROWSER_FIXTURE_PASS desktop-browser.py",
             "2026-12-12T00:00:02Z BROWSER_FIXTURE_PASS render-monitor-browser.py",
@@ -88,6 +89,23 @@ class PlatformEvidenceTests(unittest.TestCase):
             altered=deepcopy(evidence)
             change(altered)
             self.assertFalse(verify_platform(studio,altered).passed)
+
+    def test_historical_browser_not_promoted_to_current_collector(self):
+        studio,evidence=fixture()
+        current=dict(sha="e"*40,tree=dict(sha="f"*40))
+        target=SimpleNamespace(blockers=(),ready_for_host_review=True)
+        status=assess_observed(target,(),current,studio,platform_evidence=evidence)
+        self.assertEqual(status.studio_ci_state,"passed")
+        self.assertIn("Browser evidence not bound to current collector HEAD",status.blockers)
+        self.assertFalse(status.technically_ready)
+        self.assertFalse(status.release_authorized)
+
+    def test_browser_collector_marker_tampering_is_rejected(self):
+        studio,evidence=fixture()
+        evidence["browser"]["log"]=evidence["browser"]["log"].replace(
+            "COLLECTOR_SOURCE_VERIFIED "+COLLECTOR+" "+TREE,
+            "COLLECTOR_SOURCE_VERIFIED "+COLLECTOR+" "+("f"*40))
+        self.assertFalse(verify_platform(studio,evidence).passed)
 
     def test_integrated_status_keeps_cancellation_and_release_blockers(self):
         studio,evidence=fixture()

@@ -94,6 +94,7 @@ def _browser_ok(record):
         return False
     output = [re.sub(r"^\S+Z ", "", line).strip() for line in log.splitlines()]
     required = (
+        "COLLECTOR_SOURCE_VERIFIED " + head + " " + collector["tree"]["sha"],
         "BROWSER_SOURCE_VERIFIED " + PINNED_STUDIO_SHA + " " + PINNED_STUDIO_TREE,
         "BROWSER_FIXTURE_PASS desktop-browser.py",
         "BROWSER_FIXTURE_PASS render-monitor-browser.py",

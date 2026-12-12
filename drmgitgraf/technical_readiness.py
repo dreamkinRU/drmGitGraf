@@ -49,6 +49,10 @@ def assess_observed(target, captures, collector_commit, studio_commit, studio_ch
     if not platform.passed:
         blockers.add("seven Studio platform CI gates not independently verified")
         blockers.update(platform.blockers)
+    elif platform.browser_collector_head != collector_head:
+        # A browser run on the pinned Studio SHA is historical evidence only.
+        # It is not a same-revision collector acceptance.
+        blockers.add("Browser evidence not bound to current collector HEAD")
     # Existing read-only diagnostics cannot prove a successful history read or
     # a cancellation command absent from the pinned Studio revision.
     if "runtime" in verified:
