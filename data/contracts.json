@@ -1145,6 +1145,28 @@
         "drmgitgraf/readiness_evidence.py",
         "drmgitgraf/technical_readiness.py"
       ]
+    },
+    {
+      "test": "test_history_seed.HistorySeedTests.test_preserves_windows_crlf_schema_bytes",
+      "kind": "invariant",
+      "sources": [
+        "harness/history-seed.py"
+      ]
+    },
+    {
+      "test": "test_history_seed.HistorySeedTests.test_refuses_to_replace_history",
+      "kind": "invariant",
+      "sources": [
+        "harness/history-seed.py"
+      ]
+    },
+    {
+      "test": "test_history_success_evidence.HistoryEvidenceTests.test_invalid_history_claim_cannot_borrow_valid_diagnostic",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/readiness_evidence.py",
+        "drmgitgraf/provenance.py"
+      ]
     }
   ]
 }

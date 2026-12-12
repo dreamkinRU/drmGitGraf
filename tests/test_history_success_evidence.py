@@ -42,3 +42,12 @@ class HistoryEvidenceTests(unittest.TestCase):
             runtime_status(claim,dict(run,head_sha="z"*40),job,log,collector,studio)
         with self.assertRaises(ValueError):
             runtime_status(replace(claim,source_tree="f"*40),run,job,log,collector,studio)
+
+    def test_invalid_history_claim_cannot_borrow_valid_diagnostic(self):
+        collector,studio,claim,run,job,history_log=self.evidence()
+        diagnostic="2026-12-11T00:02:00Z IPC_WEBVIEW_PROBE_PASS status hardware history-errors; cancellation and history-success unverified"
+        invalid_claim=replace(claim,job_id=999)
+        target=SimpleNamespace(blockers=(),ready_for_host_review=True)
+        status=review_observed(target,((claim,run,job,diagnostic),(invalid_claim,run,job,history_log)),collector["sha"],studio,collector)
+        self.assertIn("IPC successful-history evidence incomplete",status.blockers)
+        self.assertTrue(any("invalid observed evidence:" in blocker for blocker in status.blockers))

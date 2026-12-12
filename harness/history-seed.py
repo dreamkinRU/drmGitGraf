@@ -12,7 +12,8 @@ GENERATION = "probe-generation-1"
 
 
 def prepare(schema_file: Path, database: Path):
-    schema = schema_file.read_text(encoding="utf-8")
+    # Keep checkout's exact bytes: Windows CRLF is part of Rust include_str!().
+    schema = schema_file.read_bytes().decode("utf-8")
     if not schema.startswith("CREATE TABLE schema_migrations"):
         raise ValueError("unexpected upstream schema")
     database.parent.mkdir(parents=True, exist_ok=True)

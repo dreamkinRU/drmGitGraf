@@ -60,7 +60,7 @@ jobs:
               Start-Sleep -Seconds 1
               $p.Refresh()
               if ($p.HasExited) { throw 'Host exited before probe result' }
-              if ($p.MainWindowTitle -eq 'DRM_IPC_PROBE_FAIL') { throw 'IPC assertion failed' }
+              if ($p.MainWindowTitle -like 'DRM_IPC_PROBE_FAIL*') { throw "IPC assertion failed at stage: $($p.MainWindowTitle)" }
               if ($p.MainWindowTitle -eq 'DRM_IPC_HISTORY_PASS') {
                 Write-Host 'IPC_WEBVIEW_HISTORY_PASS status hardware history-errors history-success pagination; cancellation unverified'
                 exit 0

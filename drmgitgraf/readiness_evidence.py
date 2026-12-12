@@ -60,14 +60,17 @@ def review_observed(target, captures, expected_collector, source_commit, collect
     for kind in ("structural","mutation","benchmark"):
         if kind not in accepted:
             blockers.add(kind+" evidence incomplete")
-    history = any(
-        claim.kind == "runtime"
-        and run.get("head_sha") == expected_collector
-        and any(line.strip().endswith("IPC_WEBVIEW_HISTORY_PASS status hardware history-errors history-success pagination; cancellation unverified")
-                for line in log.splitlines())
-        and "runtime" in accepted
-        for claim,run,job,log in captures
-    )
+    history = False
+    # Each history marker must belong to its own independently accepted run/job.
+    # An invalid capture cannot borrow the validity of another runtime claim.
+    for claim,run,job,log in captures:
+        if claim.kind == "runtime":
+            try:
+                from .provenance import runtime_status
+                if runtime_status(claim, run, job, log, collector_commit, source_commit).history_success_verified:
+                    history = True
+            except (ValueError, KeyError, TypeError, AttributeError):
+                pass
     if "runtime" in accepted:
         if not history:
             blockers.add("IPC successful-history evidence incomplete")
