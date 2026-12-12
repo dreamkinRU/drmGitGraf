@@ -127,6 +127,17 @@ class TargetPipelineTests(unittest.TestCase):
         self.assertFalse(result.technical_status.release_authorized)
         self.assertEqual(self.candidate(head='0'*40).recovery_action,"reconcile_without_force")
 
+    def test_cancellation_inventory_keeps_all_seven_required_ci(self):
+        from drmgitgraf.cancellation_inventory import CancellationInventory
+        observed=CancellationInventory(False,False,False,False,False,True,True)
+        result=self.candidate(cancellation_inventory=observed)
+        self.assertIs(result.cancellation_inventory,observed)
+        self.assertEqual(result.required_ci,WORKFLOWS)
+        self.assertIn("cancellation dto incomplete",result.technical_status.blockers)
+        self.assertIn("IPC cancellation command absent in pinned Studio",result.technical_status.blockers)
+        self.assertFalse(result.technical_status.technically_ready)
+        self.assertFalse(result.technical_status.release_authorized)
+
     def test_readiness_pipeline_preserves_runtime_blocker(self):
         result = self.candidate()
         self.assertIn('IPC runtime evidence incomplete', result.readiness.blockers)

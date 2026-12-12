@@ -1193,6 +1193,15 @@
         "drmgitgraf/cancellation_inventory.py",
         "drmgitgraf/technical_readiness.py"
       ]
+    },
+    {
+      "test": "test_target_pipeline.TargetPipelineTests.test_cancellation_inventory_keeps_all_seven_required_ci",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/target_pipeline.py",
+        "drmgitgraf/technical_readiness.py",
+        "drmgitgraf/cancellation_inventory.py"
+      ]
     }
   ]
 }
