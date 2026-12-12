@@ -56,15 +56,15 @@ def analyze(sources, *, source_verified=False):
     capability=sources[required["capability"]]
     worker=sources[required["worker"]]
     return CancellationInventory(
-        dto=_has(r"^\\s*CancelGeneration\\s*\\(",dto),
-        policy=_has(r"^\\s*CancelGeneration\\s*[,}]",policy)
+        dto=_has(r"^\s*CancelGeneration\s*\(",dto),
+        policy=_has(r"^\s*CancelGeneration\s*[,}]",policy)
                and _has(r"Command::CancelGeneration",policy),
-        composition=_has(r"Command::CancelGeneration\\s*\\(",composition)
-                    and _has(r"WorkerEvent::SendCancel|request_stop\\(",composition),
-        tauri=_has(r"#\\[tauri::command\\]\\s*async fn cancel_generation\\s*\\(",tauri)
-              and _has(r"\\bcancel_generation\\s*[,\\]]",tauri),
-        capability=_has(r'["\\x27]allow-cancel-generation["\\x27]',capability),
-        worker_stop_present=_has(r"pub fn request_stop\\s*\\(",worker)
+        composition=_has(r"Command::CancelGeneration\s*\(",composition)
+                    and _has(r"WorkerEvent::SendCancel|request_stop\(",composition),
+        tauri=_has(r"#\[tauri::command\]\s*async fn cancel_generation\s*\(",tauri)
+              and _has(r"\bcancel_generation\s*[,\]]",tauri),
+        capability=_has(r'["\x27]allow-cancel-generation["\x27]',capability),
+        worker_stop_present=_has(r"pub fn request_stop\s*\(",worker)
                             and _has(r"WorkerEvent::SendCancel",worker),
         source_verified=source_verified is True,
     )
