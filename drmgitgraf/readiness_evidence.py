@@ -35,7 +35,10 @@ def verify_check(claim, run, job, expected_collector, source_commit, log):
         if job.get("name") != "repeat" or len(records)!=1 or len(records[0]["samples"])!=5 or summarize(records[0]["samples"])!=records[0]["summary"]:
             raise ValueError("benchmark evidence absent")
     elif claim.kind == "runtime":
-        if job.get("name") != "runtime" or "IPC_WEBVIEW_PROBE_PASS status hardware history-errors; cancellation and history-success unverified" not in lines:
+        diagnostic = "IPC_WEBVIEW_PROBE_PASS status hardware history-errors; cancellation and history-success unverified"
+        history = "IPC_WEBVIEW_HISTORY_PASS status hardware history-errors history-success pagination; cancellation unverified"
+        fixture = "IPC_HISTORY_FIXTURE_SEEDED session=probe-history-ready generation=probe-generation-1 schema=v2"
+        if job.get("name") != "runtime" or not (diagnostic in lines or (history in lines and fixture in lines)):
             raise ValueError("WebView runtime evidence absent")
     else:
         raise ValueError("unsupported evidence kind")
@@ -57,8 +60,17 @@ def review_observed(target, captures, expected_collector, source_commit, collect
     for kind in ("structural","mutation","benchmark"):
         if kind not in accepted:
             blockers.add(kind+" evidence incomplete")
+    history = any(
+        claim.kind == "runtime"
+        and run.get("head_sha") == expected_collector
+        and any(line.strip().endswith("IPC_WEBVIEW_HISTORY_PASS status hardware history-errors history-success pagination; cancellation unverified")
+                for line in log.splitlines())
+        and "runtime" in accepted
+        for claim,run,job,log in captures
+    )
     if "runtime" in accepted:
-        blockers.add("IPC successful-history evidence incomplete")
+        if not history:
+            blockers.add("IPC successful-history evidence incomplete")
         blockers.add("IPC cancellation command absent in pinned Studio")
     else:
         blockers.add("IPC runtime evidence incomplete")

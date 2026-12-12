@@ -16,6 +16,15 @@ async function run() {
   await reject({sessionId:"probe-missing",limit:0,after:null}, "invalid history request");
   await reject({sessionId:"probe-missing",limit:10,after:null});
   await reject({sessionId:"probe-missing",limit:"bad",after:null});
-  await getCurrentWindow().setTitle("DRM_IPC_PROBE_PASS");
+  // A pre-seeded database is hosted by the ORIGINAL pinned Rust read_history command.
+  const entries = await invoke<Array<{generationId:string;state:string;persistedSeq:string}>>(
+    "read_history", {sessionId:"probe-history-ready",limit:10,after:null});
+  check(Array.isArray(entries) && entries.length===1, "history success count");
+  check(entries[0].generationId==="probe-generation-1"
+    && entries[0].state==="completed" && entries[0].persistedSeq==="1", "history success record");
+  const page = await invoke<Array<{generationId:string}>>("read_history",
+    {sessionId:"probe-history-ready",limit:10,after:"probe-generation-1"});
+  check(Array.isArray(page) && page.length===0, "history pagination after last");
+  await getCurrentWindow().setTitle("DRM_IPC_HISTORY_PASS");
 }
 void run().catch(async e => { document.body.textContent=String(e); await getCurrentWindow().setTitle("DRM_IPC_PROBE_FAIL"); });

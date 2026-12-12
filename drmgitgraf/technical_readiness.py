@@ -48,7 +48,16 @@ def assess_observed(target, captures, collector_commit, studio_commit, studio_ch
     # Existing read-only diagnostics cannot prove a successful history read or
     # a cancellation command absent from the pinned Studio revision.
     if "runtime" in verified:
-        blockers.add("IPC successful-history evidence incomplete")
+        from .provenance import runtime_status
+        history_verified = False
+        for claim, run, job, log in captures:
+            if claim.kind == "runtime":
+                try:
+                    history_verified |= runtime_status(claim, run, job, log, collector_commit, studio_commit).history_success_verified
+                except (ValueError, KeyError, TypeError):
+                    pass
+        if not history_verified:
+            blockers.add("IPC successful-history evidence incomplete")
         blockers.add("IPC cancellation command absent in pinned Studio")
     return TechnicalStatus(
         tuple(sorted(blockers)), tuple(sorted(verified)), gate.value,

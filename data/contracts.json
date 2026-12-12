@@ -1127,6 +1127,24 @@
         "drmgitgraf/readiness_evidence.py",
         "drmgitgraf/flow.py"
       ]
+    },
+    {
+      "test": "test_history_success_evidence.HistoryEvidenceTests.test_scoped_success_removes_only_history_blocker",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/provenance.py",
+        "drmgitgraf/readiness_evidence.py",
+        "drmgitgraf/technical_readiness.py"
+      ]
+    },
+    {
+      "test": "test_history_success_evidence.HistoryEvidenceTests.test_reject_marker_only_fake_source_and_stale_runtime",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/provenance.py",
+        "drmgitgraf/readiness_evidence.py",
+        "drmgitgraf/technical_readiness.py"
+      ]
     }
   ]
 }

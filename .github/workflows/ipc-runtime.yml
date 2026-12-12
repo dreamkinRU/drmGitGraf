@@ -52,6 +52,7 @@ jobs:
         run: |
           $env:APPDATA = Join-Path $env:RUNNER_TEMP 'ipc-probe-data'
           New-Item -ItemType Directory -Force $env:APPDATA | Out-Null
+          python harness/history-seed.py studio/crates/drm-storage/src/schema.sql (Join-Path $env:APPDATA 'drmLLMstudio/history.sqlite3')
           $p = Start-Process 'studio/apps/desktop/src-tauri/target/release/drmLLMstudio.exe' -PassThru
           try {
             $deadline = (Get-Date).AddSeconds(90)
@@ -60,8 +61,8 @@ jobs:
               $p.Refresh()
               if ($p.HasExited) { throw 'Host exited before probe result' }
               if ($p.MainWindowTitle -eq 'DRM_IPC_PROBE_FAIL') { throw 'IPC assertion failed' }
-              if ($p.MainWindowTitle -eq 'DRM_IPC_PROBE_PASS') {
-                Write-Host 'IPC_WEBVIEW_PROBE_PASS status hardware history-errors; cancellation and history-success unverified'
+              if ($p.MainWindowTitle -eq 'DRM_IPC_HISTORY_PASS') {
+                Write-Host 'IPC_WEBVIEW_HISTORY_PASS status hardware history-errors history-success pagination; cancellation unverified'
                 exit 0
               }
             } while ((Get-Date) -lt $deadline)

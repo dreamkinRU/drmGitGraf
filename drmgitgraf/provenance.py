@@ -37,4 +37,6 @@ def runtime_status(claim, run, job, log, collector_commit, studio_commit):
     if claim.kind != "runtime":
         raise ValueError("not a runtime claim")
     verify_kind(claim, run, job, log, collector_commit, studio_commit)
-    return RuntimeStatus(True, True, False, False)
+    lines = [line.strip() for line in log.splitlines()]
+    history = any(line.endswith("IPC_WEBVIEW_HISTORY_PASS status hardware history-errors history-success pagination; cancellation unverified") for line in lines)
+    return RuntimeStatus(True, True, history, False)
