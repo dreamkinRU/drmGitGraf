@@ -41,7 +41,7 @@ def plan_final_target(changes: tuple[Change, ...], edits: tuple[Edit, ...],
                       sandbox_evidence=None, preparation_script=None,
                       full_metadata=None, contract_rows=(), observed_job=None,
                       ipc_snapshot=None, full_matrix=None, observed_commit=None, observed_jobs=None,
-                      ci_checks=(), forecast_depth=5, readiness_captures=(), collector_head=None, readiness_source_commit=None, collector_commit=None, reuse_candidates=(), intended_commit=None, observed_studio_checks=(), cancellation_inventory=None) -> TargetReview:
+                      ci_checks=(), forecast_depth=5, readiness_captures=(), collector_head=None, readiness_source_commit=None, collector_commit=None, reuse_candidates=(), intended_commit=None, observed_studio_checks=(), cancellation_inventory=None, platform_evidence=None) -> TargetReview:
     """Prepare one patch and conservative checks with explicit missing evidence.
 
     The host must still obtain provenance, authorizations, actual test results,
@@ -133,7 +133,7 @@ def plan_final_target(changes: tuple[Change, ...], edits: tuple[Edit, ...],
     from .ci_reuse import reusable
     reusable_checks = tuple(sorted({name for name, previous, current in reuse_candidates
                                     if name in ci and reusable(previous, current, name)}))
-    return replace(result, readiness=readiness, technical_status=assess_observed(result, readiness_captures, collector_commit, readiness_source_commit, observed_studio_checks, cancellation_inventory=cancellation_inventory),
+    return replace(result, readiness=readiness, technical_status=assess_observed(result, readiness_captures, collector_commit, readiness_source_commit, observed_studio_checks, cancellation_inventory=cancellation_inventory, platform_evidence=platform_evidence),
                    recovery_action=recover(Evidence(expected_head, observed_head, tuple(ci_checks)), intended_commit),
                    reusable_checks=reusable_checks, runtime_diagnostics=runtime_diagnostics,
                    cancellation_inventory=cancellation_inventory)

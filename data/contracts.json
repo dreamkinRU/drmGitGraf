@@ -1202,6 +1202,46 @@
         "drmgitgraf/technical_readiness.py",
         "drmgitgraf/cancellation_inventory.py"
       ]
+    },
+    {
+      "test": "test_platform_ci_evidence.PlatformEvidenceTests.test_exact_seven_gates_accepted_without_native_ipc_claim",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/platform_ci_evidence.py",
+        "drmgitgraf/technical_readiness.py"
+      ]
+    },
+    {
+      "test": "test_platform_ci_evidence.PlatformEvidenceTests.test_model_only_or_missing_browser_fails_closed",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/platform_ci_evidence.py",
+        "drmgitgraf/technical_readiness.py"
+      ]
+    },
+    {
+      "test": "test_platform_ci_evidence.PlatformEvidenceTests.test_studio_run_job_or_source_tampering_is_rejected",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/platform_ci_evidence.py",
+        "drmgitgraf/technical_readiness.py"
+      ]
+    },
+    {
+      "test": "test_platform_ci_evidence.PlatformEvidenceTests.test_browser_head_marker_artifact_and_mock_label_are_required",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/platform_ci_evidence.py",
+        "drmgitgraf/technical_readiness.py"
+      ]
+    },
+    {
+      "test": "test_platform_ci_evidence.PlatformEvidenceTests.test_integrated_status_keeps_cancellation_and_release_blockers",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/platform_ci_evidence.py",
+        "drmgitgraf/technical_readiness.py"
+      ]
     }
   ]
 }

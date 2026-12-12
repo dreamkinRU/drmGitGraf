@@ -20,7 +20,7 @@ class TechnicalStatus:
 def assess(readiness):
     return TechnicalStatus(tuple(sorted(set(readiness.blockers))))
 
-def assess_observed(target, captures, collector_commit, studio_commit, studio_checks=(), cancellation_inventory=None):
+def assess_observed(target, captures, collector_commit, studio_commit, studio_checks=(), cancellation_inventory=None, platform_evidence=None):
     """Independently observed run/job/commit/log claims and seven Studio CI gates.
 
     All captures must bind to the exact same collector commit. Historical
@@ -28,8 +28,7 @@ def assess_observed(target, captures, collector_commit, studio_commit, studio_ch
     """
     from .readiness_evidence import review_observed
     from .provenance import verify_kind
-    from .flow import Evidence, Signal
-    from .preflight import WORKFLOWS
+    from .flow import Signal
 
     collector_head = collector_commit.get("sha", "") if type(collector_commit) is dict else ""
     studio_head = studio_commit.get("sha", "") if type(studio_commit) is dict else ""
@@ -41,10 +40,15 @@ def assess_observed(target, captures, collector_commit, studio_commit, studio_ch
         except (ValueError, KeyError, TypeError, AttributeError):
             pass
 
-    gate = Evidence(studio_head, studio_head, tuple(studio_checks)).classify()
+    from .platform_ci_evidence import verify_platform
+    # Legacy CheckEvidence is only an advisory model; it cannot attest a
+    # GitHub run, its jobs, the pinned source or the independent Browser run.
+    platform = verify_platform(studio_commit, platform_evidence)
+    gate = Signal.PASSED if platform.passed else Signal.UNKNOWN
     blockers = set(readiness.blockers)
-    if gate is not Signal.PASSED:
+    if not platform.passed:
         blockers.add("seven Studio platform CI gates not independently verified")
+        blockers.update(platform.blockers)
     # Existing read-only diagnostics cannot prove a successful history read or
     # a cancellation command absent from the pinned Studio revision.
     if "runtime" in verified:

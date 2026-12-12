@@ -23,7 +23,9 @@ class TechnicalObservedTests(unittest.TestCase):
         gates=tuple(CheckEvidence(name,studio["sha"],"success") for name in WORKFLOWS)
         result=assess_observed(target,(capture,),collector,studio,gates)
         self.assertEqual(result.verified_evidence,("runtime",))
-        self.assertEqual(result.studio_ci_state,"passed")
+        # Synthetic CheckEvidence is NOT independently fetched GitHub evidence.
+        self.assertEqual(result.studio_ci_state,"unknown")
+        self.assertIn("seven Studio platform CI gates not independently verified",result.blockers)
         self.assertIn("IPC successful-history evidence incomplete",result.blockers)
         self.assertIn("IPC cancellation command absent in pinned Studio",result.blockers)
         self.assertFalse(result.technically_ready or result.release_authorized)
