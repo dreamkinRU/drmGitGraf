@@ -20,7 +20,7 @@ class TechnicalStatus:
 def assess(readiness):
     return TechnicalStatus(tuple(sorted(set(readiness.blockers))))
 
-def assess_observed(target, captures, collector_commit, studio_commit, studio_checks=()):
+def assess_observed(target, captures, collector_commit, studio_commit, studio_checks=(), cancellation_inventory=None):
     """Independently observed run/job/commit/log claims and seven Studio CI gates.
 
     All captures must bind to the exact same collector commit. Historical
@@ -58,6 +58,16 @@ def assess_observed(target, captures, collector_commit, studio_commit, studio_ch
                     pass
         if not history_verified:
             blockers.add("IPC successful-history evidence incomplete")
+        blockers.add("IPC cancellation command absent in pinned Studio")
+    # Unverified or missing inventory never authorizes cancellation acceptance.
+    if cancellation_inventory is not None:
+        if not cancellation_inventory.end_to_end:
+            blockers.add("IPC cancellation command absent in pinned Studio")
+        else:
+            # Even a complete source inventory cannot prove actual cancellation.
+            blockers.add("IPC cancellation runtime evidence incomplete")
+        blockers.update(cancellation_inventory.blockers)
+    else:
         blockers.add("IPC cancellation command absent in pinned Studio")
     return TechnicalStatus(
         tuple(sorted(blockers)), tuple(sorted(verified)), gate.value,

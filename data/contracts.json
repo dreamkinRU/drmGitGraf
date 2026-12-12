@@ -1169,6 +1169,30 @@
         "drmgitgraf/readiness_evidence.py",
         "drmgitgraf/provenance.py"
       ]
+    },
+    {
+      "test": "test_cancellation_inventory.CancellationInventoryTests.test_worker_stop_is_not_user_cancellation",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/cancellation_inventory.py",
+        "drmgitgraf/technical_readiness.py"
+      ]
+    },
+    {
+      "test": "test_cancellation_inventory.CancellationInventoryTests.test_missing_source_and_unverified_checkout_are_blocked",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/cancellation_inventory.py",
+        "drmgitgraf/technical_readiness.py"
+      ]
+    },
+    {
+      "test": "test_cancellation_inventory.CancellationInventoryTests.test_a_pretend_cancel_marker_in_comments_does_not_authorize",
+      "kind": "invariant",
+      "sources": [
+        "drmgitgraf/cancellation_inventory.py",
+        "drmgitgraf/technical_readiness.py"
+      ]
     }
   ]
 }
