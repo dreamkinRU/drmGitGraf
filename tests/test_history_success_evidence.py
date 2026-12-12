@@ -43,6 +43,16 @@ class HistoryEvidenceTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             runtime_status(replace(claim,source_tree="f"*40),run,job,log,collector,studio)
 
+    def test_history_marker_with_spurious_prefix_does_not_count(self):
+        collector,studio,claim,run,job,log=self.evidence()
+        forged=log.replace("IPC_WEBVIEW_HISTORY_PASS", "echo IPC_WEBVIEW_HISTORY_PASS")
+        # A prefixed pseudo-output is not the exact executed acceptance marker.
+        result=runtime_status(claim,run,job,forged,collector,studio)
+        self.assertFalse(result.history_success_verified)
+        target=SimpleNamespace(blockers=(),ready_for_host_review=True)
+        status=review_observed(target,((claim,run,job,forged),),collector["sha"],studio,collector)
+        self.assertIn("IPC successful-history evidence incomplete",status.blockers)
+
     def test_invalid_history_claim_cannot_borrow_valid_diagnostic(self):
         collector,studio,claim,run,job,history_log=self.evidence()
         diagnostic="2026-12-11T00:02:00Z IPC_WEBVIEW_PROBE_PASS status hardware history-errors; cancellation and history-success unverified"
